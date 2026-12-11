@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cell Biology Final — 3 Mock Exams (216 Questions)</title>
+<style>
+  :root {
+    --bg: #0f141c;
+    --bg-elev: #171e29;
+    --bg-card: #1d2635;
+    --bg-hover: #253044;
+    --border: #2c394f;
+    --text: #e6edf7;
+    --text-muted: #93a3ba;
+    --accent: #5b9cf6;
+    --accent-soft: rgba(91, 156, 246, 0.14);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  [data-theme="light"] {
+    --bg: #f4f6fa;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #eef2f8;
+    --border: #d7e0ec;
+    --text: #182230;
+    --text-muted: #5a6b82;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --green: #059669;
+    --green-soft: rgba(5, 150, 105, 0.11);
+    --red: #dc2626;
+    --red-soft: rgba(220, 38, 38, 0.10);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .brand-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+  button:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  button.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
+  button.danger {
+    color: var(--red);
+    border-color: rgba(248, 113, 113, 0.4);
+  }
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+  .hero {
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 1.75rem;
+  }
+  .hero p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+  }
+  .mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 4px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .seg button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card h2, .card h3 { margin: 0; }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .pill.green { background: var(--green-soft); color: var(--green); border-color: transparent; }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+  .pill.red { background: var(--red-soft); color: var(--red); border-color: transparent; }
+  .lecture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .lec-btn {
+    text-align: left;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+  }
+  /* Quiz view */
+  .quiz-layout {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-layout { grid-template-columns: 1fr; }
+  }
+  .q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .q-num { font-weight: 700; color: var(--text-muted); font-size: 0.9rem; }
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .q-hint {
+    font-size: 0.84rem;
+    color: var(--amber);
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s;
+    text-align: left;
+    width: 100%;
+    font-weight: 500;
+  }
+  .choice:hover:not(.locked) {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+  }
+  .choice.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .choice.correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+  .choice.wrong {
+    border-color: var(--red);
+    background: var(--red-soft);
+  }
+  .choice.missed {
+    border-color: var(--green);
+    border-style: dashed;
+    background: var(--green-soft);
+  }
+  .marker {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .choice.sata .marker { border-radius: 5px; }
+  .choice.selected .marker { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .choice.correct .marker { border-color: var(--green); background: var(--green); color: #fff; }
+  .choice.wrong .marker { border-color: var(--red); background: var(--red); color: #fff; }
+  .choice.missed .marker { border-color: var(--green); color: var(--green); }
+  .explanation {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    background: var(--bg);
+    font-size: 0.92rem;
+  }
+  .explanation.ok { border-left-color: var(--green); }
+  .explanation.bad { border-left-color: var(--red); }
+  .q-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .side-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    position: sticky;
+    top: 74px;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .nav-cell {
+    padding: 6px 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .nav-cell.current { outline: 2px solid var(--accent); color: var(--text); }
+  .nav-cell.answered { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .nav-cell.flagged { border-color: var(--amber); color: var(--amber); }
+  .nav-cell.ok { background: var(--green-soft); color: var(--green); border-color: transparent; }
+  .nav-cell.bad { background: var(--red-soft); color: var(--red); border-color: transparent; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .bar-wrap {
+    background: var(--bg);
+    border-radius: 999px;
+    height: 9px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s;
+  }
+  .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .results-table th, .results-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .hidden { display: none !important; }
+  .kbd {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="homeBtn" title="Back to Exam Picker">
+    <span>Cell Biology Final Prep</span>
+    <span class="brand-badge">3 Mock Exams • 216 Qs</span>
+  </div>
+  <div class="header-actions">
+    <span id="headerTimer" class="timer-pill hidden">90:00</span>
+    <button id="backHomeBtn" class="hidden">All Exams</button>
+    <button id="themeBtn">Light Mode</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME VIEW -->
+  <section id="homeView">
+    <div class="hero">
+      <h1>Cell Biology Mock Final Exams</h1>
+      <p>3 non-overlapping 72-question mock exams covering all 13 unique lecture slide decks (MC, True/False, and Select All That Apply).</p>
+    </div>
+
+    <div class="mode-bar">
+      <div>
+        <strong>Study Mode:</strong>
+        <span class="kbd" id="modeDesc">Instant feedback reveals answers & explanations after checking each question.</span>
+      </div>
+      <div class="seg">
+        <button id="modeStudyBtn" class="active">Instant Feedback</button>
+        <button id="modeExamBtn">Timed Exam (90m)</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="examCards"></div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="font-size:1.15rem;">Practice by Lecture (All 3 Exams Combined)</h2>
+        <span class="kbd">Target a weak topic across all 216 questions</span>
+      </div>
+      <div class="lecture-grid" id="lectureButtons"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="quizView" class="hidden">
+    <div class="quiz-layout">
+      <div>
+        <div class="q-card">
+          <div class="q-top">
+            <div>
+              <span class="q-num" id="qCounter">Question 1 of 72</span>
+              <span class="pill accent" id="qLecture">Lecture</span>
+              <span class="pill" id="qTypeBadge">Multiple Choice</span>
+            </div>
+            <button id="flagBtn" style="padding:5px 10px;font-size:0.82rem;">Flag</button>
+          </div>
+          <p class="q-text" id="qText"></p>
+          <p class="q-hint hidden" id="qHint">Select ALL that apply — full credit requires exact match.</p>
+          <div class="choices" id="choicesWrap"></div>
+          <div id="explanationBox" class="explanation hidden"></div>
+          <div class="q-footer">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="prevBtn">← Prev</button>
+              <button id="checkBtn" class="primary hidden">Check Answer</button>
+              <button id="nextBtn">Next →</button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="kbd">Keys: ← / →</span>
+              <button id="finishBtn" class="primary">Submit & Score</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong id="sessionTitle">Mock Exam 1</strong>
+          <span class="kbd" id="answeredCount">0 / 72</span>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" id="progressBar" style="width:0%"></div></div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="resetSessionBtn" class="danger" style="width:100%;font-size:0.82rem;">Reset Progress</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS VIEW -->
+  <section id="resultsView" class="hidden">
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 id="resTitle">Exam Results</h2>
+          <p id="resSummary" style="margin:4px 0 0;color:var(--text-muted);"></p>
+        </div>
+        <div style="font-size:2rem;font-weight:800;color:var(--accent);" id="resScorePct">0%</div>
+      </div>
+      <div id="typeBreakdown" class="meta-row" style="margin-top:6px;"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+        <button id="reviewAllBtn" class="primary">Review All Questions</button>
+        <button id="reviewMissedBtn">Review Missed Only</button>
+        <button id="retakeMissedBtn">Retake Missed Questions</button>
+        <button id="resHomeBtn">Back to Home</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Mastery by Lecture</h3>
+      <table class="results-table">
+        <thead>
+          <tr><th>Lecture</th><th>Score</th><th style="width:40%;">Mastery</th></tr>
+        </thead>
+        <tbody id="lectureBreakdownBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUESTIONS = [{"exam": 1, "lecture": "Lecture 11: Translation", "type": "mc", "question": "Where is ribosomal RNA (rRNA) synthesized, and where do the small and large ribosomal subunits assemble for translation?", "choices": ["rRNA is made in the cytoplasm, and subunits assemble in the nucleolus.", "rRNA is made in the mitochondrial matrix, and subunits assemble on DNA.", "rRNA is made in the nucleolus, and subunits assemble on mRNA in the cytoplasm.", "rRNA is made in the nucleolus, and subunits assemble permanently inside the nucleus.", "rRNA is made on rough ER membranes, and subunits assemble in the nucleolus."], "answer": [2], "explanation": "Ribosomal RNA (rRNA) is made in the nucleolus and combines with ribosomal proteins, while small and large subunits assemble on mRNA in the cytoplasm."}, {"exam": 1, "lecture": "Lecture 3: Membrane & Transport", "type": "sata", "question": "Which membrane protein examples are correctly matched to their membrane function?", "choices": ["Aquaporin — signal transduction", "Insulin receptor — signal transduction", "ATP synthase — enzymatic reaction", "Integrin — membrane stabilization via ECM and cytoskeleton", "Desmosomes — cell-cell recognition"], "answer": [1, 2, 3], "explanation": "Insulin receptors mediate signal transduction, ATP synthase catalyzes ATP production, and integrins stabilize membranes by binding the ECM and cytoskeleton."}, {"exam": 1, "lecture": "Lecture 7: Enzymes", "type": "tf", "question": "When an enzyme catalyzes a spontaneous reaction, the enzyme is not consumed and the bonds in the products have less potential energy than the bonds in the reactants.", "choices": ["True", "False"], "answer": [0], "explanation": "Slides 5 and 10 state that enzymes are not consumed or changed and that in spontaneous reactions product bonds have less potential energy than reactant bonds."}, {"exam": 1, "lecture": "Lecture 10: Transcription", "type": "mc", "question": "During transcription, how does the sequence of the newly synthesized mRNA compare to the two DNA strands?", "choices": ["It is identical in sequence to the template strand, with U replacing T.", "It is complementary to the coding strand, with T replacing U.", "It is identical in sequence to the template strand, with T replacing U.", "It matches the coding strand sequence, except U replaces T.", "It is complementary to both strands and antiparallel to the coding strand."], "answer": [3], "explanation": "Because RNA polymerase synthesizes mRNA complementary to the template strand, the mRNA matches the coding (non-template) strand with U in place of T."}, {"exam": 1, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Why are viruses classified as obligate intracellular parasites?", "choices": ["They lack metabolic enzymes and ribosomes needed to reproduce independently.", "They possess only single-stranded RNA and cannot infect bacteria.", "Their protein capsids dissolve unless enclosed inside a plant central vacuole.", "They require host lysosomes to synthesize their viral glycoproteins.", "They lack a genome and must borrow host chromosomes to replicate."], "answer": [0], "explanation": "Viruses lack metabolic enzymes and ribosomes, so they can only reproduce inside a host cell."}, {"exam": 1, "lecture": "Lecture 4: Mitosis", "type": "mc", "question": "A cell has 4 chromosomes in G1 before S phase. How many chromosomes are present inside this cell during anaphase of mitosis?", "choices": ["8 chromosomes", "16 chromosomes", "2 chromosomes", "4 chromosomes"], "answer": [0], "explanation": "Slides 11 and 25-27 show that once sister chromatids separate in anaphase, each becomes its own chromosome, yielding 8 chromosomes."}, {"exam": 1, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "Which molecule crosses the plasma membrane by simple diffusion without needing a transport protein?", "choices": ["Oxygen gas (O2)", "Glucose", "Potassium ions (K+)", "Water (H2O)", "Amino acids", "Polysaccharides"], "answer": [0], "explanation": "Hydrophobic, non-polar molecules such as O2, CO2, and lipids cross membranes passively by simple diffusion."}, {"exam": 1, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "How do origins of replication compare between prokaryotic and eukaryotic chromosomes?", "choices": ["Eukaryotes initiate replication only at telomere ends rather than internal origins", "Neither prokaryotes nor eukaryotes use specific DNA sequences as start sites", "Prokaryotes have hundreds of origins, whereas eukaryotes have only one", "Prokaryotes have only one origin of replication, whereas eukaryotes have hundreds to thousands"], "answer": [3], "explanation": "Slide 14 states that origins of replication are specific start-site sequences, with only one on a prokaryote chromosome and hundreds to thousands on eukaryotic chromosomes."}, {"exam": 1, "lecture": "Lecture 11: Translation", "type": "mc", "question": "Which event occurs last during the initiation step of translation?", "choices": ["The initiator tRNA binds to the AUG start codon with its 5'-UAC-3' anticodon.", "The large ribosomal subunit binds using GTP, placing the initiator tRNA in the P-site.", "The small ribosomal subunit binds to the large subunit before contacting mRNA.", "The large ribosomal subunit binds using ATP, placing the initiator tRNA in the A-site.", "Release factors position the initiator tRNA in the E-site to establish the frame."], "answer": [1], "explanation": "After the small subunit and initiator tRNA bind the mRNA AUG codon, the large subunit joins using GTP with the initiator tRNA positioned in the P-site."}, {"exam": 1, "lecture": "Lecture 1: Macromolecules", "type": "tf", "question": "True or False: Like carbohydrates, proteins, and nucleic acids, fats are biological polymers built from repeating fatty acid monomers.", "choices": ["True", "False"], "answer": [1], "explanation": "Lipids are not polymers, even though fats are assembled from glycerol and three fatty acids via dehydration reactions."}, {"exam": 1, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "What causes the end replication problem in linear eukaryotic DNA?", "choices": ["Removing the lagging strand's initial RNA primer leaves a 5'-phosphate gap DNA polymerase cannot fill", "Primase stops working after the first replication fork reaches a telomere", "Helicase cannot unwind the last 10 base pairs at the 3' end of the chromosome", "DNA ligase cannot seal nicks on the leading strand"], "answer": [0], "explanation": "Slide 41 states that removing the RNA primer from the beginning of the lagging strand leaves a gap with a free 5'-phosphate end that DNA polymerase cannot fill (it needs a 3'-OH end)."}, {"exam": 1, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "Where does glycolysis take place, and what are its net products per glucose molecule?", "choices": ["Mitochondrial matrix; 2 pyruvate, 2 ATP, 2 FADH2", "Cytosol; 2 acetyl-CoA, 2 ATP, 2 NADH", "Mitochondrial matrix; 2 pyruvate, 4 ATP, 2 NADH", "Inner mitochondrial membrane; 2 pyruvate, 2 ATP, 2 NADH", "Cytosol; 2 pyruvate, 2 ATP, 2 NADH", "Cytosol; 2 G3P, 4 ATP, 2 FADH2"], "answer": [4], "explanation": "Glycolysis occurs in the cytosol, converting one 6-carbon glucose into a net yield of 2 pyruvate, 2 ATP, and 2 NADH."}, {"exam": 1, "lecture": "Lecture 9: Cellular Respiration", "type": "sata", "question": "Which components of the electron transport chain pump protons (H+) from the mitochondrial matrix into the intermembrane space?", "choices": ["Complex I", "Complex II", "Complex III", "Coenzyme Q (ubiquinone)", "Complex IV (cytochrome oxidase)"], "answer": [0, 2, 4], "explanation": "Enzyme complexes I, III, and IV pump protons from the matrix into the intermembrane space, whereas Complex II and mobile carrier coenzyme Q do not."}, {"exam": 1, "lecture": "Lecture 10: Transcription", "type": "sata", "question": "Which functions are shared by both the 5' cap and the poly-A tail added to eukaryotic pre-mRNA?", "choices": ["Protecting the mRNA from degradation", "Facilitating transport of the mRNA out of the nucleus", "Removing non-coding introns from the transcript", "Promoting the attachment of ribosomes", "Establishing the TATA box for RNA polymerase binding"], "answer": [0, 1, 3], "explanation": "Both the 5' cap and poly-A tail protect pre-mRNA from degradation, aid ribosome attachment, and facilitate transport out of the nucleus."}, {"exam": 1, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "What happens to a plant cell and an animal cell when both are placed in a hypotonic solution?", "choices": ["The plant cell becomes flaccid, and the animal cell shrivels.", "The plant cell undergoes plasmolysis, and the animal cell bursts.", "Both cells swell and lyse due to excess water uptake.", "The plant cell stays normal, and the animal cell becomes turgid.", "The plant cell becomes turgid, and the animal cell swells until it lyses."], "answer": [4], "explanation": "In a hypotonic solution water enters both cells; the plant cell wall prevents lysis (turgid), whereas the animal cell bursts."}, {"exam": 1, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "If one parent has genotype DDWwHh and the other has ddWwHh, what is the probability of them having a baby girl with genotype DdwwHh?", "choices": ["1/16", "1/4", "1/8", "1/32", "1/2", "3/16"], "answer": [0], "explanation": "Multiplying the independent probabilities for Dd (1), ww (1/4), Hh (1/2), and female sex (1/2) gives a combined probability of 1/16."}, {"exam": 1, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "Why can increasing substrate concentration overcome competitive inhibition, but NOT non-competitive inhibition?", "choices": ["Non-competitive inhibitors increase activation energy beyond cellular temperature limits", "Competitive inhibitors bind only to the enzyme-substrate complex", "Competitive inhibitors bind the active site; non-competitive inhibitors bind elsewhere and deform it", "Competitive inhibitors stabilize the inactive form at the allosteric site where polypeptides join", "Non-competitive inhibitors destroy all substrate molecules in solution", "Competitive inhibitors bind covalently, whereas non-competitive inhibitors bind weakly"], "answer": [2], "explanation": "Slide 27 states that competitive inhibitors compete at the active site (overcome by more substrate), while non-competitive inhibitors bind elsewhere and deform the active site."}, {"exam": 1, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "A purple-flowered pea plant (dominant phenotype) is crossed with a white-flowered plant (pp), yielding roughly half purple and half white offspring. What is the purple parent's genotype?", "choices": ["Dihybrid heterozygous (PpWw)", "Homozygous recessive (pp)", "Homozygous dominant (PP)", "Heterozygous (Pp)"], "answer": [3], "explanation": "In a test cross with a recessive individual (pp), producing roughly 1/2 dominant and 1/2 recessive offspring shows the dominant parent is heterozygous (Pp)."}, {"exam": 1, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "During PCR, what occurs when the thermal cycler cools the reaction to approximately 55 °C?", "choices": ["Primers bind via complementarity to either end of the target sequence.", "Restriction endonucleases cleave palindromic sites in the template.", "Taq polymerase synthesizes new complementary DNA strands.", "Double-stranded template DNA unzips into single strands.", "Target-length DNA fragments are ligated into circular plasmids."], "answer": [0], "explanation": "Cooling to 55 °C is the annealing step, allowing single-stranded DNA primers to bind by complementary base pairing on either side of the target area."}, {"exam": 1, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "Why do individuals who are heterozygous (Aa) for a recessively inherited disorder typically show no disease symptoms?", "choices": ["One copy of the normal allele produces enough functional protein.", "The recessive allele produces an overactive protein that masks symptoms.", "The recessive allele is permanently deleted from all somatic cells.", "Heterozygotes cannot transmit the recessive allele to their gametes."], "answer": [0], "explanation": "In recessive disorders, one normal allele produces sufficient protein for a normal phenotype while the recessive allele codes for a malfunctioning or absent protein."}, {"exam": 1, "lecture": "Lecture 11: Translation", "type": "mc", "question": "During peptide bond formation in translation elongation, what happens to the growing polypeptide?", "choices": ["It is transferred from the tRNA in the P-site to the amino acid on the tRNA in the A-site.", "It is transferred from the tRNA in the A-site to the tRNA in the P-site.", "Its amino end forms a bond with the carboxyl end of the incoming amino acid.", "It is cleaved from the P-site tRNA by a release factor before translocation."], "answer": [0], "explanation": "During peptide bond formation, the growing polypeptide is transferred from the P-site tRNA to the A-site tRNA as the new amino terminus bonds to its carboxyl end."}, {"exam": 1, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "When cloning a gene of interest into a plasmid vector, why are both the plasmid and donor DNA cut with the same restriction endonuclease?", "choices": ["To allow Taq polymerase to amplify the antibiotic resistance gene directly", "To remove the plasmid's origin of replication before transformation", "To convert the circular plasmid into a DNA ladder for electrophoresis", "To give the DNA fragment and open plasmid complementary overhangs"], "answer": [3], "explanation": "Cutting both the plasmid and donor DNA with the same restriction endonuclease creates complementary ends so the fragment can insert into the open plasmid."}, {"exam": 1, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "A chemical reaction has ΔG = +686 kcal/mol. Which description applies to this reaction?", "choices": ["It is endergonic and non-spontaneous, with products having more free energy than reactants.", "It is exergonic and spontaneous, releasing energy as products form with less free energy.", "It is catabolic and proceeds alone without any added input of energy.", "It is exergonic and non-spontaneous, consuming heat to lower system entropy.", "It is endergonic and spontaneous, with reactants having more free energy than products."], "answer": [0], "explanation": "A positive ΔG indicates a non-spontaneous, endergonic reaction that requires an energy input and yields products with more free energy."}, {"exam": 1, "lecture": "Lecture 10: Transcription", "type": "mc", "question": "What occurs during the initiation step of transcription?", "choices": ["Transcription factors help recruit RNA polymerase to the promoter, which contains the TATA box.", "RNA polymerase binds directly to the intron splice site without transcription factors.", "Transcription factors unwind the entire chromosome before RNA polymerase binds the terminator.", "RNA polymerase binds the TATA box located exclusively on the template strand as TATAAAA."], "answer": [0], "explanation": "During initiation, transcription factors recruit RNA polymerase to the promoter (containing the start point and TATA box), where it unwinds 10–20 bp of DNA."}, {"exam": 1, "lecture": "Lecture 5: Meiosis", "type": "mc", "question": "Which description best defines a pair of homologous chromosomes?", "choices": ["Identical copies joined at a centromere after S phase", "Two sex chromosomes that never carry matching gene loci", "Any two chromosomes found inside a haploid gamete", "Same-sized maternal and paternal chromosomes carrying genes for the same characters"], "answer": [3], "explanation": "Slide 4 defines homologous chromosomes as having the same size and centromere position, carrying genes for the same characters, with 1 maternal and 1 paternal."}, {"exam": 1, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "Which statement accurately compares homologous chromosomes and non-homologous chromosomes?", "choices": ["Non-homologous chromosomes pair during gamete formation to segregate one gene.", "Non-homologous chromosomes share the same gene loci but carry different alleles.", "Homologous chromosomes share the same gene loci and may carry different alleles.", "Homologous chromosomes carry completely different gene loci on each partner.", "Homologous chromosomes always carry identical alleles at every gene locus."], "answer": [2], "explanation": "Homologous chromosomes have the same gene loci while potentially carrying different alleles, whereas non-homologous chromosomes do not share the same loci."}, {"exam": 1, "lecture": "Lecture 5: Meiosis", "type": "mc", "question": "In a buffalo with 60 chromosomes (2n = 60), how many different gamete combinations are possible from independent assortment alone?", "choices": ["2^30", "60^2", "2^15", "2^60", "30^2"], "answer": [0], "explanation": "Slide 44 gives possible combinations as 2^n where n is the haploid number; for 2n = 60, n = 30, giving 2^30 combinations."}, {"exam": 1, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which structure maintains the shape of the nucleus along its inner nuclear side?", "choices": ["The nucleolus, which also synthesizes mRNA", "Histone proteins forming chromatin fibers", "Smooth endoplasmic reticulum tubules fused to the outer membrane", "Nuclear pores formed by fusing the two bilayers", "Actin microfilaments extending from the plasma membrane", "A protein network called the nuclear lamina"], "answer": [5], "explanation": "The nuclear lamina is a protein network on the nuclear side of the nuclear envelope that maintains the shape of the nucleus."}, {"exam": 1, "lecture": "Lecture 4: Mitosis", "type": "mc", "question": "During which phase of the cell cycle are tubulin and actin proteins synthesized and readiness for mitosis checked?", "choices": ["Prophase", "S phase", "G2 phase", "Cytokinesis", "G1 phase"], "answer": [2], "explanation": "Slide 7 states that in G2 (second growth phase), tubulin and actin proteins are made and the cell checks readiness for mitosis."}, {"exam": 1, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "Why does the sickle-cell allele persist at relatively high frequency in certain human populations despite causing severe disease in homozygotes?", "choices": ["It is repaired into the wildtype allele in somatic cells by mismatch repair.", "Homozygotes have enhanced chloride ion transport across cell membranes.", "It is an autosomal dominant allele that cannot be masked by wildtype.", "The allele prevents thymine dimers from forming after UV exposure.", "Heterozygotes have a reduced risk of malaria, giving them a survival advantage."], "answer": [4], "explanation": "The sickle-cell allele persists in populations because carrying one copy reduces malaria risk, providing a selective advantage to heterozygotes."}, {"exam": 1, "lecture": "Lecture 11: Translation", "type": "sata", "question": "Which statements accurately describe the binding sites of a functional ribosome?", "choices": ["The small subunit contains the binding site for mRNA.", "The A-site holds an empty tRNA just before it exits the ribosome.", "The P-site holds the tRNA attached to the growing polypeptide chain.", "The E-site receives incoming tRNAs carrying the next amino acid.", "The large subunit contains the E, P, and A binding sites for tRNA.", "The large subunit binds mRNA while the small subunit holds all three tRNAs."], "answer": [0, 2, 4], "explanation": "The small subunit binds mRNA, while the large subunit houses the E (empty tRNA), P (growing polypeptide tRNA), and A (incoming aminoacyl-tRNA) sites."}, {"exam": 1, "lecture": "Lecture 4: Mitosis", "type": "sata", "question": "Which events occur during prophase of mitosis?", "choices": ["Nucleoli disappear", "Chromosomes align single file at the metaphase plate", "Nuclear envelope breaks down", "Nuclear envelope reforms around separated chromosomes", "Chromosomes condense", "Spindle fibers attach to chromosomes at the kinetochore"], "answer": [0, 2, 4, 5], "explanation": "Slides 14 and 16 list chromosome condensation, nuclear envelope breakdown, nucleoli disappearance, and kinetochore spindle attachment in prophase."}, {"exam": 1, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "A pedigree shows a trait that skips generations, affects more males than females, never passes from father to son, and affects all sons of affected mothers. Which inheritance pattern is this?", "choices": ["Polygenic inheritance", "Autosomal recessive", "Autosomal dominant", "X-linked dominant", "X-linked recessive"], "answer": [4], "explanation": "Skipping generations, higher frequency in males, no male-to-male transmission, and all sons of affected mothers being affected indicate an X-linked recessive trait."}, {"exam": 1, "lecture": "Lecture 5: Meiosis", "type": "mc", "question": "How does chromosome alignment at the metaphase plate differ between Metaphase I and Metaphase II?", "choices": ["Tetrads align in double file in Metaphase I, whereas chromosomes align in single file in Metaphase II", "Chromosomes align randomly without spindle fibers in Metaphase I", "Sister chromatids separate in Metaphase I, whereas homologs pair in Metaphase II", "Only paternal chromosomes align in Metaphase I, and only maternal in Metaphase II", "Chromosomes align in single file in Metaphase I and double file in Metaphase II"], "answer": [0], "explanation": "Slides 9 and 10 specify that tetrads (homologous pairs) line up in double file at Metaphase I, while chromosomes line up in single file at Metaphase II."}, {"exam": 1, "lecture": "Lecture 12: Genetics Part I", "type": "tf", "question": "The law of independent assortment applies to any pair of genes, even when both genes are located on the same chromosome.", "choices": ["True", "False"], "answer": [1], "explanation": "The law of independent assortment applies only to genes located on different homologous chromosomes."}, {"exam": 1, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "How do prokaryotic cells differ from eukaryotic cells?", "choices": ["Prokaryotes lack ribosomes and a plasma membrane.", "Prokaryotes are unable to carry out photosynthesis.", "Prokaryotes lack membrane-bound organelles and store DNA in a nucleoid.", "Prokaryotes are typically about 10 times larger than eukaryotes."], "answer": [2], "explanation": "Prokaryotes lack a nucleus and membrane-bound organelles, storing DNA in the nucleoid and measuring about 10 times smaller than eukaryotes."}, {"exam": 1, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "How does ATP power mechanical work in motor proteins differently from active transport carrier proteins?", "choices": ["Motor proteins are phosphorylated covalently, whereas carrier proteins bind ATP non-covalently.", "Motor proteins use FADH2 hydrolysis, whereas carrier proteins require ATP hydrolysis.", "Motor proteins transfer phosphate groups to cytoskeletal tracks, whereas carrier proteins do not.", "Motor proteins interact non-covalently with ATP, whereas carrier proteins are phosphorylated."], "answer": [3], "explanation": "Motor proteins interact non-covalently with ATP to change conformation and step along tracks, unlike covalent phosphorylation of carrier proteins."}, {"exam": 1, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "Red-green colour blindness is an X-linked recessive trait. From a cross between a heterozygous mother (X^B X^b) and a colour-blind father (X^b Y), what percentage of daughters and sons will be colour-blind?", "choices": ["50% of daughters and 50% of sons", "0% of daughters and 50% of sons", "0% of daughters and 100% of sons", "50% of daughters and 100% of sons"], "answer": [0], "explanation": "A cross of X^B X^b by X^b Y yields 50% X^b X^b among daughters and 50% X^b Y among sons, so half of each sex is colour-blind."}, {"exam": 1, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which vacuole type pumps excess water out of freshwater protozoa for osmoregulation?", "choices": ["Central vacuole", "Contractile vacuole", "Food vacuole", "Autophagic vacuole"], "answer": [1], "explanation": "Freshwater protozoa use contractile vacuoles to pump excess water out of the cell for osmoregulation."}, {"exam": 1, "lecture": "Lecture 11: Translation", "type": "mc", "question": "Which statement accurately describes the structure and function of a tRNA molecule?", "choices": ["It is ~900 nucleotides long and binds an amino acid at its 5' end.", "It carries a 3-base codon on its anticodon loop that matches DNA directly.", "Any amino acid can attach to its 3' end regardless of its anticodon sequence.", "It is ~90 nucleotides long and attaches a specific amino acid at its 3' end."], "answer": [3], "explanation": "A tRNA is approximately 90 nucleotides long, binds a specific amino acid at its 3' attachment site based on its anticodon, and pairs with a complementary mRNA codon."}, {"exam": 1, "lecture": "Lecture 4: Mitosis", "type": "tf", "question": "During cytokinesis, animal cells divide via an inward-pinching ring of actin microfilaments, whereas plant cells form a cell plate starting in telophase.", "choices": ["True", "False"], "answer": [0], "explanation": "Slides 18 and 34 explain that animal cells use an actin microfilament cleavage furrow while plant cell plates begin forming in telophase."}, {"exam": 1, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "What is activation energy (EA), and how does an enzyme affect it?", "choices": ["Energy released by products; enzymes increase it", "Total potential energy stored in substrates; enzymes consume it", "Heat absorbed after products form; enzymes eliminate it", "Energy required for reactants to reach the transition state; enzymes lower it"], "answer": [3], "explanation": "Slide 6 defines EA as the energy required for reactants to reach the unstable transition state and notes that enzymes lower EA to speed up reactions."}, {"exam": 1, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which cytoskeletal fiber is correctly paired with its monomer and cellular role?", "choices": ["Microtubules — actin monomers — cleavage furrow formation", "Intermediate filaments — tubulin monomers — chromosome movement", "Microfilaments — keratin monomers — cytoplasmic streaming", "Microfilaments — actin monomers — muscle contraction and pseudopodia", "Microtubules — keratin monomers — fixing organelle location"], "answer": [3], "explanation": "Microfilaments are solid rods made of actin monomers that function in muscle contraction, pseudopodia, cleavage furrows, and cytoplasmic streaming."}, {"exam": 1, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Which statement accurately describes hydrogen bonding in water?", "choices": ["Hydrogen bonds share electrons equally between oxygen and hydrogen.", "Hydrogen atoms carry a full positive charge that attracts oxygen.", "Each water molecule can form a maximum of two hydrogen bonds.", "Slightly positive hydrogen atoms are attracted to slightly negative oxygen.", "Oxygen is less electronegative than hydrogen, pulling electrons away."], "answer": [3], "explanation": "Water is polar because oxygen is more electronegative than hydrogen, creating partial charges that form non-covalent hydrogen bonds."}, {"exam": 1, "lecture": "Lecture 13: Genetics Part II", "type": "sata", "question": "Which characteristics are observed in a pedigree for an autosomal dominant trait such as achondroplasia?", "choices": ["An affected father passes the trait to all daughters and no sons.", "Two affected parents always produce only affected offspring.", "Affected offspring have at least one affected parent.", "Traits do not skip generations.", "Males and females are affected equally."], "answer": [2, 3, 4], "explanation": "Autosomal dominant traits affect males and females equally, do not skip generations, require at least one affected parent, and do not guarantee all offspring of affected parents are affected."}, {"exam": 1, "lecture": "Lecture 8: DNA Replication", "type": "tf", "question": "DNA polymerase reads the parental template strand in the 5' to 3' direction and synthesizes the new DNA strand in the 3' to 5' direction.", "choices": ["True", "False"], "answer": [1], "explanation": "Slide 13 states that DNA polymerase reads the parental template strand from 3' to 5' and synthesizes DNA in the 5' to 3' direction."}, {"exam": 1, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "Which set of reagents must be combined in a tube to perform a polymerase chain reaction (PCR)?", "choices": ["Template DNA, single-stranded DNA primers, amino acids, and Taq DNA polymerase", "Template DNA, single-stranded DNA primers, dNTPs, and Taq DNA polymerase", "Template DNA, RNA primers, ribonucleotides, and DNA ligase", "Template DNA, restriction endonucleases, dNTPs, and plasmid vectors"], "answer": [1], "explanation": "PCR requires template DNA, complementary single-stranded DNA primers, nucleotides (dNTPs), and thermostable Taq DNA polymerase inside a thermal cycler."}, {"exam": 1, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "In Labrador retrievers, B (black) is dominant to b (brown) for pigment production, while E allows pigment deposition and ee prevents it. Which genotypes produce a yellow coat?", "choices": ["bbEE and bbEe only", "Bbee and bbEe only", "BBee and bbEE only", "bbee only", "BBee, Bbee, and bbee"], "answer": [4], "explanation": "Because of epistasis at the extension locus, any dog that is homozygous recessive (ee) cannot deposit pigment in its fur and develops a yellow coat."}, {"exam": 1, "lecture": "Lecture 5: Meiosis", "type": "sata", "question": "Which processes directly cause gene shuffling and genetic variation during sexual reproduction?", "choices": ["DNA replication during interphase", "Independent assortment", "Cytokinesis II", "Crossing over", "Random fertilization"], "answer": [1, 3, 4], "explanation": "Slide 43 identifies independent assortment, crossing over, and random fertilization as the three mechanisms causing gene shuffling."}, {"exam": 1, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "Why does DNA replication require primase to synthesize an RNA primer?", "choices": ["Primase replaces RNA nucleotides with DNA nucleotides along the leading strand", "Primase seals nicks in the sugar-phosphate backbone between Okazaki fragments", "DNA polymerase can only break hydrogen bonds after RNA binds", "DNA polymerase synthesizes RNA on the lagging strand and DNA on the leading strand", "DNA polymerase can only add nucleotides to a free 3'-OH group and cannot start a strand"], "answer": [4], "explanation": "Slides 13 and 15 explain that primase (an RNA polymerase) makes an RNA primer because DNA polymerase can only add nucleotides to a free 3'-OH group."}, {"exam": 1, "lecture": "Lecture 9: Cellular Respiration", "type": "tf", "question": "Inserting an open proton (H+) channel into the inner mitochondrial membrane increases ATP synthesis by speeding up chemiosmosis through ATP synthase.", "choices": ["True", "False"], "answer": [1], "explanation": "False: an extra H+ channel lets protons bypass ATP synthase and dissipates the proton gradient needed to drive oxidative phosphorylation."}, {"exam": 1, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "During cellular respiration, which molecule is oxidized and which acts as the final electron acceptor?", "choices": ["O2 is oxidized to H2O, and CO2 acts as the final electron acceptor.", "Glucose is oxidized to CO2, and O2 acts as the final electron acceptor.", "Glucose is reduced to CO2, and NAD+ acts as the final electron acceptor.", "H2O is oxidized to O2, and pyruvate acts as the final electron acceptor.", "Pyruvate is reduced to glucose, and O2 acts as the final electron acceptor."], "answer": [1], "explanation": "Cellular respiration oxidizes glucose (C6H12O6) to 6 CO2 while highly electronegative O2 serves as the final electron acceptor, forming H2O."}, {"exam": 1, "lecture": "Lecture 10: Transcription", "type": "mc", "question": "Which statement correctly describes RNA polymerase activity during transcription?", "choices": ["It synthesizes RNA from 3' to 5' and forms peptide bonds between nucleotides.", "It unwinds DNA using helicase activity and synthesizes RNA from 5' to 3'.", "It reads the coding strand from 3' to 5' and joins deoxyribonucleotides.", "It requires a separate helicase enzyme because it can only form phosphodiester bonds."], "answer": [1], "explanation": "RNA polymerase possesses helicase activity to unwind DNA and catalyzes phosphodiester bonds to synthesize RNA in the 5' to 3' direction."}, {"exam": 1, "lecture": "Lecture 2: The Cell", "type": "sata", "question": "Which functions are carried out by the smooth endoplasmic reticulum (SER)?", "choices": ["Synthesizing lipids", "Synthesizing proteins destined for secretion", "Storing Ca2+ ions in muscle cells", "Modifying glycoproteins in flattened cisternae", "Detoxifying drugs and poisons", "Participating in carbohydrate metabolism"], "answer": [0, 2, 4, 5], "explanation": "Smooth ER lacks ribosomes and synthesizes lipids, metabolizes carbohydrates, detoxifies drugs and poisons, and stores Ca2+ in muscle cells."}, {"exam": 1, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "How do restriction endonucleases act on DNA, and what was their original biological role?", "choices": ["They synthesize phosphodiester bonds to repair UV damage in mammalian cells.", "They cut phosphodiester bonds at 4-8 bp palindromes as a bacterial defense.", "They degrade single-stranded primers after PCR amplification in archaea.", "They unwind double-stranded DNA at 95 °C during viral replication.", "They ligate complementary overhangs to form recombinant plasmids in yeast."], "answer": [1], "explanation": "Restriction endonucleases evolved as a bacterial defense against foreign DNA and hydrolyze phosphodiester bonds at specific 4-8 base palindromic sites."}, {"exam": 1, "lecture": "Lecture 12: Genetics Part I", "type": "sata", "question": "Which statements accurately describe the inheritance of human ABO blood groups?", "choices": ["I^A and I^B are codominant because heterozygotes (I^A I^B) express both carbohydrates.", "Heterozygotes (I^A I^B) display a single blended intermediate carbohydrate.", "There are three alleles (i, I^A, I^B) in the population, giving six possible genotypes.", "The i allele is codominant with I^A and produces a third carbohydrate type.", "An individual with AB blood carries three alleles simultaneously (I^A I^B i).", "The three alleles combine to produce four possible blood type phenotypes."], "answer": [0, 2, 5], "explanation": "The ABO system involves multiple alleles (I^A, I^B, i) yielding six genotypes and four phenotypes, with I^A and I^B codominant and i recessive."}, {"exam": 1, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "Which statement accurately describes energy transformations in living organisms?", "choices": ["Potential energy in sunlight is transformed directly into kinetic energy in glucose.", "ATP hydrolysis converts kinetic energy into stored potential energy for cellular work.", "Every energy transformation loses some energy as heat because none is 100% efficient.", "Chemical energy in carbohydrates is converted into ATP without releasing thermal energy."], "answer": [2], "explanation": "Energy transformations in cells are never 100% efficient, so some energy is always lost as thermal energy (heat)."}, {"exam": 1, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "Which structural feature accurately describes a double-stranded DNA helix?", "choices": ["Phosphodiester bonds link nitrogenous bases directly to each other", "Nitrogenous base pairs sit on the outside with the sugar-phosphate backbone inside", "Both strands run 5' to 3' in the same direction", "Two antiparallel strands are held by H-bonds, with 10 bases per turn of the helix", "A pairs with T via 3 H-bonds, and G pairs with C via 2 H-bonds"], "answer": [3], "explanation": "Slides 4 and 5 state that DNA has two antiparallel strands held by H-bonds, sugar-phosphate backbones outside, bases inside, and 10 bases/turn."}, {"exam": 1, "lecture": "Lecture 14: DNA Technology", "type": "tf", "question": "During PCR, the exact desired target-length DNA fragment is already isolated at the end of the first cycle.", "choices": ["True", "False"], "answer": [1], "explanation": "In PCR, the desired target-length DNA fragment is isolated after the 3rd cycle and then replicated exponentially in subsequent cycles."}, {"exam": 1, "lecture": "Lecture 13: Genetics Part II", "type": "tf", "question": "For an X-linked recessive trait such as hemophilia, every son born to an affected mother will be affected regardless of the father's genotype.", "choices": ["True", "False"], "answer": [0], "explanation": "Because sons receive their sole X chromosome from their mother and an affected mother carries two recessive alleles, all of her sons will be affected."}, {"exam": 1, "lecture": "Lecture 1: Macromolecules", "type": "sata", "question": "Which statements about nucleotides and nucleic acids are true?", "choices": ["A nucleotide's phosphate group is attached to carbon 5 of the pentose sugar.", "Cytosine and guanine are classified as pyrimidines in both DNA and RNA.", "A phosphodiester bond links the pentose sugar of one nucleotide to the phosphate of the next.", "Uracil is a purine base found exclusively in RNA molecules.", "Adenine and guanine are purines present in both DNA and RNA."], "answer": [0, 2, 4], "explanation": "Nucleotides have a C5-linked phosphate and join via phosphodiester bonds, while purines (A and G) occur in both DNA and RNA."}, {"exam": 1, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Why can cows digest cellulose in grass while most other animals cannot?", "choices": ["Bacteria in cows' digestive systems can digest beta-glycosidic linkages.", "Cows secrete a specialized enzyme that hydrolyzes alpha-glycosidic linkages.", "Cellulose in grass is less branched than starch, making it easier to break.", "Cows convert cellulose into glycogen before enzymatic breakdown."], "answer": [0], "explanation": "Animals lack the enzyme to break beta-glycosidic linkages in cellulose, whereas cows host digestive bacteria capable of breaking them down."}, {"exam": 1, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Which combination of features correctly characterizes unsaturated fats?", "choices": ["No C=C double bonds, straight chains, solid at room temperature", "Maximum hydrogen atoms, straight chains, from animal sources", "At least one C=C double bond, straight chains, solid at room temperature", "No C=C double bonds, bent backbone, from plants and fish", "At least one C=C double bond, bent backbone, liquid at room temperature", "Maximum hydrogen atoms, bent backbone, liquid at room temperature"], "answer": [4], "explanation": "Unsaturated fats contain at least one C=C double bond that bends the hydrocarbon backbone, keeping them liquid at room temperature."}, {"exam": 1, "lecture": "Lecture 11: Translation", "type": "tf", "question": "A nonsense mutation converts an amino acid codon into a stop codon, causing translation to terminate early and produce a truncated polypeptide.", "choices": ["True", "False"], "answer": [0], "explanation": "True: a nonsense base-pair substitution introduces a premature stop codon, ending translation early and truncating the polypeptide."}, {"exam": 1, "lecture": "Lecture 2: The Cell", "type": "tf", "question": "True or False: Lysosomes maintain an acidic internal pH of about 4.5 to 5 and can digest damaged organelles through autophagy.", "choices": ["True", "False"], "answer": [0], "explanation": "Lysosomes contain hydrolytic enzymes at pH 4.5 to 5 and digest both phagocytosed material and damaged organelles via autophagy."}, {"exam": 1, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "How do peripheral membrane proteins differ from integral membrane proteins?", "choices": ["Peripheral proteins span the entire bilayer with hydrophilic channels.", "Peripheral proteins are embedded in the hydrophobic core and hard to remove.", "Peripheral proteins always carry carbohydrate chains on both membrane sides.", "Peripheral proteins lack hydrophobic sequences and are easy to remove."], "answer": [3], "explanation": "Peripheral proteins are not embedded in the membrane, lack hydrophobic sequences, and are easy to remove compared to integral proteins."}, {"exam": 1, "lecture": "Lecture 3: Membrane & Transport", "type": "tf", "question": "True or False: When an intracellular vesicle fuses with the plasma membrane, the inside of the vesicle ends up facing the outside of the cell.", "choices": ["True", "False"], "answer": [0], "explanation": "Biological membranes have asymmetrical 'sidedness', so vesicle fusion places the inside of the vesicle on the cell's exterior."}, {"exam": 1, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "How does a substrate interact with an enzyme's active site during catalysis?", "choices": ["It binds covalently and permanently alters the enzyme's primary structure", "It breaks peptide bonds in the enzyme to release free energy", "It binds without changing the shape of either the enzyme or the substrate", "It binds at an allosteric site to prevent conformational changes", "It binds via weak non-covalent bonds, triggering induced fit to position side chains"], "answer": [4], "explanation": "Slide 11 explains that substrates bind via weak non-covalent interactions (H-bonds, ionic bonds), causing induced fit to position amino acid side chains."}, {"exam": 1, "lecture": "Lecture 7: Enzymes", "type": "sata", "question": "Which mechanisms explain how an enzyme lowers activation energy and stabilizes the transition state?", "choices": ["Forming permanent covalent bonds with the final product", "Providing a microenvironment in the active site, such as altered pH", "Active-site amino acid side chains participating directly in the reaction", "Raising the overall temperature of the cell", "Holding substrates in the correct orientation", "Induced fit stressing the substrate's chemical bonds"], "answer": [1, 2, 4, 5], "explanation": "Slide 14 lists four ways enzymes lower EA: correct orientation, stressing bonds via induced fit, active-site microenvironment, and direct side-chain participation."}, {"exam": 1, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "How does DNA synthesis on the leading strand differ from synthesis on the lagging strand?", "choices": ["The leading strand moves opposite to DNA unwinding, while the lagging strand moves with unwinding", "Leading is continuous with unwinding; lagging is discontinuous opposite unwinding", "The leading strand produces Okazaki fragments, while the lagging strand is continuous", "The leading strand uses many RNA primers, while the lagging strand uses one", "The leading strand is synthesized 3' to 5', while the lagging strand is synthesized 5' to 3'", "The leading strand needs only DNA ligase, while the lagging strand needs only primase"], "answer": [1], "explanation": "Slides 18 and 35 contrast continuous leading-strand synthesis (1 primer, same direction as unwinding) with discontinuous lagging-strand synthesis (many primers, Okazaki fragments, opposite unwinding)."}, {"exam": 1, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Which bonds hold together the two anti-parallel strands of a DNA double helix?", "choices": ["Phosphodiester bonds between complementary nitrogenous bases", "Hydrogen bonds, with two between A-T and three between G-C", "Covalent peptide bonds linking the sugar-phosphate backbones", "Hydrogen bonds, with three between A-T and two between G-C", "Glycosidic linkages connecting purines to pyrimidines inside the helix"], "answer": [1], "explanation": "DNA's two anti-parallel strands are held together by hydrogen bonds between interior bases, with 2 between A-T and 3 between G-C."}, {"exam": 1, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "Which condition increases the fluidity of a biological membrane?", "choices": ["Longer, fully saturated phospholipid fatty acid tails", "Decreasing temperature combined with removing cholesterol", "Shorter and unsaturated phospholipid tails", "Adding cholesterol when temperatures increase", "Converting unsaturated tails into straight saturated chains"], "answer": [2], "explanation": "Heat and shorter, unsaturated phospholipids increase membrane fluidity, while cholesterol prevents excessive fluidity as temperatures rise."}, {"exam": 2, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "Where does pyruvate oxidation occur, and what are its net products per molecule of glucose?", "choices": ["Mitochondrial matrix; 2 acetyl-CoA, 2 NADH, 2 CO2", "Cytosol; 2 acetyl-CoA, 2 NADH, 2 CO2", "Mitochondrial matrix; 2 acetyl-CoA, 2 FADH2, 4 CO2", "Inner mitochondrial membrane; 1 acetyl-CoA, 1 NADH, 1 CO2"], "answer": [0], "explanation": "Two 3-carbon pyruvate molecules enter the mitochondrial matrix and are oxidized into 2 acetyl-CoA (2C), 2 NADH, and 2 CO2 per glucose."}, {"exam": 2, "lecture": "Lecture 5: Meiosis", "type": "mc", "question": "A diploid cell with 4 chromosomes (2n = 4) enters meiosis. At the end of Cytokinesis I, what does each resulting cell contain?", "choices": ["4 chromosomes, 4 chromatids, haploid (n)", "2 chromosomes, 4 chromatids, diploid (2n)", "2 chromosomes, 2 chromatids, haploid (n)", "2 chromosomes, 4 chromatids, haploid (n)", "4 chromosomes, 8 chromatids, diploid (2n)", "1 chromosome, 2 chromatids, haploid (n)"], "answer": [3], "explanation": "Slides 9 and 26 show that at the end of Cytokinesis I, each of the 2 daughter cells is haploid (n) with 2 chromosomes and 4 chromatids."}, {"exam": 2, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "When genotyping the PTC tasting gene (TASRS38), only the dominant T allele has a BsrUI cut site. After PCR and BsrUI digestion, which genotype yields both uncut full-length PCR product and cleaved fragments?", "choices": ["Homozygous dominant (TT), because BsrUI cuts only half of T alleles", "Homozygous recessive (tt), because BsrUI partially cuts t alleles", "All three genotypes (TT, Tt, and tt) produce identical gel bands", "Heterozygous (Tt), because T products are cut while t products stay uncut"], "answer": [3], "explanation": "In a heterozygote (Tt), PCR amplifies both alleles and BsrUI cuts only the T amplicon while leaving the t amplicon intact, producing both cut and uncut products."}, {"exam": 2, "lecture": "Lecture 11: Translation", "type": "mc", "question": "Which statement correctly describes polypeptide directionality and catalytic activity during translation?", "choices": ["Polypeptides elongate from the N-terminus to the C-terminus, catalyzed by the ribosome.", "Polypeptides elongate from the C-terminus to the N-terminus, catalyzed by mRNA.", "Polypeptides elongate from the 5' end to the 3' end, catalyzed by tRNA.", "Polypeptides elongate from the N-terminus to the C-terminus, catalyzed by release factors."], "answer": [0], "explanation": "Ribosomes act as ribozymes to catalyze peptide bond formation, elongating polypeptides from the N-terminus toward the C-terminus."}, {"exam": 2, "lecture": "Lecture 12: Genetics Part I", "type": "sata", "question": "Which statements accurately explain how meiosis underlies the laws of segregation and independent assortment?", "choices": ["Homologous chromosomes separate during gamete formation, leaving one allele per gamete.", "Each gamete has a 50/50 chance of receiving the maternal or paternal homolog.", "Both alleles of a gene enter the same gamete and separate only after fertilization.", "Non-homologous chromosomes exchange alleles to produce independent assortment.", "During metaphase I, all paternal chromosomes must align on the same side of the cell.", "Paternal and maternal chromosome pairs align independently during metaphase I."], "answer": [0, 1, 5], "explanation": "Homologous chromosome separation into haploid gametes explains allele segregation, while independent alignment at metaphase I gives each gamete a 50/50 chance for maternal or paternal chromosomes."}, {"exam": 2, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Pancreatic beta cells produce and secrete large amounts of the protein hormone insulin. Which organelles are especially abundant in these cells?", "choices": ["Rough ER, Golgi apparatus, and transport vesicles", "Smooth ER, lysosomes, and contractile vacuoles", "Peroxisomes, central vacuole, and free cytosolic ribosomes", "Smooth ER, mitochondria, and intermediate filaments", "Lysosomes, peroxisomes, and chloroplasts"], "answer": [0], "explanation": "Secreted proteins like insulin are synthesized on rough ER, modified and packaged in the Golgi apparatus, and exported in transport vesicles."}, {"exam": 2, "lecture": "Lecture 8: DNA Replication", "type": "sata", "question": "Which functions are performed by DNA ligase during DNA replication?", "choices": ["Breaks hydrogen bonds between complementary bases at the replication fork", "Repairs backbone nicks after RNA primers are replaced with DNA", "Repairs backbone nicks between Okazaki fragments", "Synthesizes ~5-10 nucleotide RNA primers on the lagging strand", "Forms phosphodiester bonds to glue together nicks in the sugar-phosphate backbone"], "answer": [1, 2, 4], "explanation": "Slides 13, 19, and 20 describe DNA ligase forming phosphodiester bonds to glue nicks in the sugar-phosphate backbone after primer replacement and between Okazaki fragments."}, {"exam": 2, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "Which sequence of enzyme actions corrects a UV-induced thymine dimer during nucleotide excision repair?", "choices": ["Mismatch repair unwinds DNA, restriction enzyme cleaves it, and DNA pol seals it.", "Nuclease glues the backbone, DNA ligase removes the dimer, and DNA pol proofreads.", "DNA ligase cuts the dimer, nuclease fills the gap, and DNA pol seals the backbone.", "Nuclease removes changed nucleotides, DNA pol fills the gap, and DNA ligase glues it.", "DNA pol removes damaged bases, nuclease synthesizes DNA, and Taq seals the nick."], "answer": [3], "explanation": "In nucleotide excision repair of damage from UV light, X-rays, radioactivity, or chemicals, a nuclease removes altered nucleotides, DNA pol fills the gap, and DNA ligase glues the backbone."}, {"exam": 2, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "What determines whether a covalent bond between two atoms is polar or non-polar?", "choices": ["Whether electrons are transferred completely or attracted without sharing", "The difference in electronegativity between the two sharing atoms", "The number of hydrogen bonds each atom forms with water", "Whether the bond is formed through dehydration or hydrolysis"], "answer": [1], "explanation": "Covalent bonds share electrons; equal or close electronegativity produces a non-polar bond, whereas very different electronegativities produce a polar bond."}, {"exam": 2, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "Converting glutamic acid and ammonia to glutamine has ΔG = +14.2 kJ/mol, while ATP hydrolysis has ΔG = -30.5 kJ/mol. What is ΔG of the coupled reaction?", "choices": ["+44.7 kJ/mol (non-spontaneous)", "+16.3 kJ/mol (non-spontaneous)", "-16.3 kJ/mol (spontaneous)", "-44.7 kJ/mol (spontaneous)", "-14.2 kJ/mol (spontaneous)"], "answer": [2], "explanation": "Coupling ATP hydrolysis (-30.5 kJ/mol) to glutamine synthesis (+14.2 kJ/mol) gives a net ΔG of -16.3 kJ/mol, making the overall process spontaneous."}, {"exam": 2, "lecture": "Lecture 4: Mitosis", "type": "mc", "question": "Which group of human cells divides only when needed for tissue renewal and repair rather than continuously or never?", "choices": ["Skin cells", "Embryonic cells", "Neurons", "Mature gametes", "Liver, kidney, and lung cells"], "answer": [4], "explanation": "Slide 5 lists liver, kidney, and lung cells as dividing when needed, compared to skin (24h), embryonic cells (0.5h), and neurons (never)."}, {"exam": 2, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "How does PCR achieve high specificity within an entire genome, and from which end of a primer does Taq polymerase extend?", "choices": ["Restriction enzymes cut only the target gene; Taq extends from the 5' end.", "Primers match either end of the target sequence; Taq extends from the 3' end.", "Heating to 95 °C denatures only the target gene; Taq extends from the 3' end.", "Primers bind randomly across DNA; Taq extends from the 5' end."], "answer": [1], "explanation": "PCR targets a specific DNA sequence using complementary single-stranded primers at each end, and Taq polymerase extends DNA from the 3' end of each primer."}, {"exam": 2, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "Why is a DNA ladder run on an agarose gel alongside experimental PCR samples?", "choices": ["To neutralize charges on large DNA fragments so they move faster", "To widen the agarose polysaccharide pores for larger fragments", "To generate the electric current that drives DNA migration", "To serve as a known-size standard for estimating sample fragment sizes", "To digest PCR products at palindromic sites during the run"], "answer": [3], "explanation": "A DNA ladder is a mixture of DNA fragments of known sizes run alongside samples as a standard to determine approximate fragment sizes."}, {"exam": 2, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "What are the net products of the citric acid cycle in the mitochondrial matrix per glucose molecule?", "choices": ["2 NADH, 2 FADH2, 2 ATP, 2 CO2", "6 NADH, 2 FADH2, 4 ATP, 2 CO2", "10 NADH, 2 FADH2, 2 ATP, 6 CO2", "6 NADH, 4 FADH2, 2 ATP, 4 CO2", "3 NADH, 1 FADH2, 1 ATP, 2 CO2", "6 NADH, 2 FADH2, 2 ATP, 4 CO2"], "answer": [5], "explanation": "Oxidation of 2 acetyl-CoA per glucose in the citric acid cycle produces 6 NADH, 2 FADH2, 2 ATP, and 4 CO2 in the mitochondrial matrix."}, {"exam": 2, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which set of structures is found in ALL cells (animal, plant, and prokaryotic)?", "choices": ["Nucleus, ribosomes, plasma membrane, and cytoplasm", "Cell wall, DNA, cytoplasm, and plasma membrane", "Ribosomes, DNA, mitochondria, and plasma membrane", "Cytoplasm, plasma membrane, ribosomes, and DNA"], "answer": [3], "explanation": "All cells contain cytoplasm, a plasma membrane, ribosomes, and DNA, whereas nuclei, cell walls, and organelles are not present in all cells."}, {"exam": 2, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "How does an allosteric activator regulate an allosteric enzyme?", "choices": ["It binds covalently to the active site to block substrate entry", "It binds weakly at an allosteric site to stabilize the active conformation", "It binds to the substrate directly before entering the active site", "It stabilizes the inactive conformation where polypeptides join", "It denatures one polypeptide subunit to speed up catalysis"], "answer": [1], "explanation": "Slides 29-31 explain that allosteric regulators bind weakly at an allosteric site (often where polypeptides join) and activators stabilize the active form."}, {"exam": 2, "lecture": "Lecture 4: Mitosis", "type": "sata", "question": "Which statements accurately describe chromosome counts in humans?", "choices": ["Somatic cells contain 46 chromosomes total", "Gametes contain 22 autosomes and 1 sex chromosome", "Somatic cells contain 22 pairs of autosomes and 2 sex chromosomes", "Gametes contain 44 autosomes and 2 sex chromosomes", "Somatic cells contain 23 autosomes and 2 sex chromosomes"], "answer": [0, 1, 2], "explanation": "Slide 13 states human somatic cells have 46 chromosomes (22 pairs of autosomes + 2 sex chromosomes) and gametes have 23 (22 autosomes + 1 sex chromosome)."}, {"exam": 2, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "How does the F2 generation of an incomplete dominance cross differ from that of a complete dominance monohybrid cross?", "choices": ["The recessive phenotype disappears completely in the F2 generation.", "F1 heterozygotes express both parental phenotypes fully at the same time.", "Incomplete dominance yields a 3:1 phenotypic ratio in the F2 generation.", "Incomplete dominance produces a 9:3:3:1 phenotypic ratio in F2.", "Heterozygotes are phenotypically indistinguishable from dominant homozygotes.", "Each genotype has a distinct phenotype, giving a 1:2:1 phenotypic ratio."], "answer": [5], "explanation": "In incomplete dominance, heterozygotes display an intermediate phenotype so every genotype has its own phenotype, producing a 1:2:1 F2 phenotypic ratio."}, {"exam": 2, "lecture": "Lecture 1: Macromolecules", "type": "sata", "question": "Which statements correctly describe metabolic reactions involving polymers?", "choices": ["Anabolic processes synthesize molecules from smaller units and are endergonic.", "Hydrolysis reactions release water while linking monomers into polymers.", "Catabolic reactions require a net input of ATP and are endergonic.", "Hydrolysis breaks down polymers by releasing a monomer from the chain.", "Catabolic processes are degradative, exergonic reactions that usually release energy."], "answer": [0, 3, 4], "explanation": "Anabolism is endergonic synthesis, catabolism is exergonic breakdown, and hydrolysis releases monomers from a polymer."}, {"exam": 2, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "Why is the hydrolysis of ATP (ATP → ADP + Pi) highly exergonic (ΔG = -7.3 kcal/mol)?", "choices": ["ATP is chemically more stable than ADP and inorganic phosphate.", "Adding inorganic phosphate to ATP absorbs thermal energy from the cytosol.", "The reaction consumes energy to break covalent bonds in H3PO4.", "The products ADP and Pi are much more stable than the reactant ATP."], "answer": [3], "explanation": "ATP hydrolysis is exergonic (ΔG = -7.3 kcal/mol) because the products, ADP and inorganic phosphate (Pi), are much more stable than ATP."}, {"exam": 2, "lecture": "Lecture 11: Translation", "type": "mc", "question": "If an mRNA codon has the sequence 5'-AAG-3', what is the sequence and polarity of the matching tRNA anticodon?", "choices": ["5'-UUC-3'", "3'-CUU-5'", "3'-TTC-5'", "3'-UUC-5'", "5'-AAG-3'"], "answer": [3], "explanation": "Because codon-anticodon base pairing is complementary and antiparallel, the mRNA codon 5'-AAG-3' pairs with the tRNA anticodon 3'-UUC-5'."}, {"exam": 2, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Which statement accurately describes monosaccharides and disaccharides?", "choices": ["Monosaccharides follow the general formula (CH2O2)n and remain linear in water.", "Disaccharides are joined by ester linkages formed during hydrolysis.", "Glucose is stored directly in plant cell walls as a disaccharide fuel.", "Two monosaccharides join by a glycosidic linkage via a dehydration reaction.", "Glucose contains a single hydroxyl group and yields ATP without respiration."], "answer": [3], "explanation": "Disaccharides consist of two monosaccharides joined by a glycosidic linkage formed in a dehydration reaction."}, {"exam": 2, "lecture": "Lecture 10: Transcription", "type": "mc", "question": "Which sequence correctly shows the 5'-to-3' order of regions in a mature eukaryotic mRNA ready for translation?", "choices": ["5'-cap — coding sequence — 5' UTR — 3' UTR — poly-A tail", "5'-cap — leader (5' UTR) — coding sequence — trailer (3' UTR) — poly-A tail", "5' UTR — 5'-cap — start codon — stop codon — poly-A tail — 3' UTR", "Poly-A tail — leader (5' UTR) — coding sequence — trailer (3' UTR) — 5'-cap", "5'-cap — introns — leader (5' UTR) — coding sequence — poly-A tail"], "answer": [1], "explanation": "Mature eukaryotic mRNA is ordered from 5' to 3' as: 5'-cap, leader sequence (5' UTR), coding sequence (start to stop codon), trailer (3' UTR), and poly-A tail."}, {"exam": 2, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "Which chemical reaction does DNA polymerase catalyze when elongating a new DNA strand?", "choices": ["Hydrolyzing phosphodiester bonds in an exergonic catabolic reaction", "Forming hydrogen bonds between the sugar-phosphate backbones of sister strands", "Linking the 3'-OH group of the incoming nucleotide to the free 5'-phosphate of the growing strand", "Linking the incoming nucleotide's 5'-phosphate to the growing strand's free 3'-OH", "Attaching RNA primers directly to single-stranded binding proteins"], "answer": [3], "explanation": "Slides 13 and 15 state that DNA polymerase catalyzes a phosphodiester bond between the 5'-phosphate of the incoming nucleotide and the free 3'-OH end of the growing strand."}, {"exam": 2, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "Which comparison correctly distinguishes DNA from RNA?", "choices": ["RNA contains genes passed to offspring, whereas DNA translates proteins directly", "DNA is single-stranded genetic material, whereas RNA is double-stranded", "DNA has three types (rRNA, tRNA, mRNA), whereas RNA has only one type", "DNA is double-stranded genetic material; single-stranded RNA functions in protein synthesis"], "answer": [3], "explanation": "Slide 3 contrasts double-stranded DNA (genetic material passed across generations, coding for protein synthesis) with single-stranded RNA (rRNA, tRNA, mRNA functioning in protein synthesis)."}, {"exam": 2, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "When crossing F1 dihybrids (YyRr x YyRr), what gametes and F2 phenotypic outcome would occur if the two characters assorted dependently rather than independently?", "choices": ["Four gamete types (YR, Yr, yR, yr) and a 9:3:3:1 F2 phenotypic ratio", "One gamete type (YyRr) and four F2 phenotypes in equal proportions", "Two gamete types (YR and yr) and only two F2 phenotypes", "Two gamete types (Yr and yR) and a 1:2:1 F2 phenotypic ratio", "Four gamete types (YR, Yr, yR, yr) and only two F2 phenotypes"], "answer": [2], "explanation": "Under dependent assortment, YyRr individuals would produce only YR and yr gametes, yielding just two F2 phenotypes (yellow/round and green/wrinkled)."}, {"exam": 2, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "What is the functional significance of the folded inner mitochondrial membrane (cristae)?", "choices": ["It makes the inner membrane freely permeable to large proteins and ions.", "It increases surface area to house more enzymes for cellular respiration.", "It stores chlorophyll molecules needed for solar energy capture.", "It encloses the stroma where photosynthesis enzymes are concentrated.", "It fuses with the outer membrane to create nuclear-like pores."], "answer": [1], "explanation": "The inner mitochondrial membrane folds into cristae to increase surface area for the cellular respiration enzymes embedded within it."}, {"exam": 2, "lecture": "Lecture 2: The Cell", "type": "tf", "question": "True or False: Free ribosomes in the cytoplasm synthesize proteins for secretion or the plasma membrane, whereas ER-bound ribosomes synthesize cytosolic proteins.", "choices": ["True", "False"], "answer": [1], "explanation": "Free ribosomes synthesize cytosolic proteins, whereas ribosomes bound to the endoplasmic reticulum synthesize membrane-bound and secreted proteins."}, {"exam": 2, "lecture": "Lecture 2: The Cell", "type": "sata", "question": "Which features accurately describe viral structure and infection?", "choices": ["A viral genome can be single- or double-stranded DNA or RNA, linear or circular.", "The protective capsid is composed of protein subunits called capsomeres.", "All viruses possess a lipid envelope derived from the Golgi cisternae.", "Viruses infect specific organisms and specific cell types within those organisms."], "answer": [0, 1, 3], "explanation": "Viruses are host-specific, enclose DNA or RNA genomes in capsids made of capsomeres, and only some carry a host-derived membrane envelope."}, {"exam": 2, "lecture": "Lecture 3: Membrane & Transport", "type": "sata", "question": "Which statements accurately describe facilitated diffusion?", "choices": ["It does not require an input of cellular energy (ATP).", "It moves solutes from low concentration to high concentration.", "It requires an integral membrane channel or carrier protein.", "It is used primarily by hydrophobic molecules like O2 and CO2.", "It transports polar or ionic solutes down their concentration gradient.", "It includes water movement across membranes via aquaporins."], "answer": [0, 2, 4, 5], "explanation": "Facilitated diffusion moves polar/ionic solutes or water (via aquaporins) down their concentration gradient through integral proteins without energy."}, {"exam": 2, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "How does an extreme pH outside an enzyme's optimal range reduce enzyme activity?", "choices": ["It covalently links the substrate permanently to the active site", "It converts non-competitive inhibitors into competitive ones", "It increases substrate concentration past saturation", "It increases the number of active sites while lowering temperature", "It alters the ionization of amino acid side chains and denatures the enzyme"], "answer": [4], "explanation": "Slide 25 states that extreme pHs affect the ionization of amino acid side chains and cause the enzyme to denature."}, {"exam": 2, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "Assuming an excess of substrate is present, why does increasing enzyme concentration increase the reaction rate?", "choices": ["It lowers the free energy of the products further", "It eliminates the transition state completely", "It increases the number of active sites available to catalyze the reaction", "It increases the average kinetic energy of each substrate"], "answer": [2], "explanation": "Slide 22 explains that increasing enzyme concentration increases reaction rate because it increases the number of active sites that can catalyze the reaction."}, {"exam": 2, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "According to the law of segregation, what percentage of gametes produced by a heterozygous Pp plant carry the recessive p allele, and why?", "choices": ["50%, because the two alleles separate into haploid gametes during meiosis", "0%, because only the dominant P allele is packaged into gametes", "100%, because gametes remain diploid until zygote formation", "25%, because recessive alleles enter only one of four meiotic products", "75%, because dominant alleles mask recessive ones during fertilization"], "answer": [0], "explanation": "Homologous chromosomes separate during gamete formation into haploid eggs or sperm, so a heterozygote (Pp) sends P to 50% of gametes and p to 50%."}, {"exam": 2, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "In muscle cells, Ca2+ concentration is always higher in the sarcoplasmic reticulum (SR) than in the cytoplasm. Which transport modes are used by SR Ca2+ channels and SR Ca2+ pumps?", "choices": ["Channels use simple diffusion; pumps use facilitated diffusion.", "Channels use active transport; pumps use facilitated diffusion.", "Channels use facilitated diffusion; pumps use active transport.", "Both channels and pumps use active transport driven by ATP."], "answer": [2], "explanation": "Ca2+ rushes down its gradient through channels via facilitated diffusion and is returned up its gradient by Ca2+ pumps via active transport."}, {"exam": 2, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which statement correctly contrasts chloroplasts and peroxisomes?", "choices": ["Both organelles are enclosed by a single phospholipid bilayer and contain DNA.", "Peroxisomes stack thylakoids into grana, while chloroplasts oxidize alcohol.", "Chloroplasts break down fatty acids in germinating seeds as glyoxysomes.", "Peroxisomes synthesize glucose from CO2 and H2O using oxidative enzymes.", "Chloroplasts have a double bilayer with stroma and thylakoids; peroxisomes have a single bilayer.", "Both organelles belong to the endomembrane system and lack enzymes."], "answer": [4], "explanation": "Chloroplasts have a double bilayer enclosing stroma and chlorophyll-containing thylakoids, whereas peroxisomes have a single bilayer with oxidative enzymes."}, {"exam": 2, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "How does pinocytosis differ from phagocytosis and exocytosis?", "choices": ["Pinocytosis requires no cellular energy, unlike phagocytosis.", "Pinocytosis secretes neurotransmitters out of the cell via vesicles.", "Pinocytosis engulfs large bacteria using pseudopodia before lysosome fusion.", "Pinocytosis transports single ions directly through integral carrier proteins.", "Pinocytosis gulps extracellular fluid with dissolved solutes into tiny vesicles.", "Pinocytosis flips intracellular vesicles inside out at the plasma membrane."], "answer": [4], "explanation": "Pinocytosis ('cell-drinking') is an energy-requiring endocytosis process in which tiny vesicles gulp extracellular fluid containing solutes."}, {"exam": 2, "lecture": "Lecture 13: Genetics Part II", "type": "tf", "question": "For an autosomal recessive trait such as albinism, two affected parents can occasionally have an unaffected child.", "choices": ["True", "False"], "answer": [1], "explanation": "Two parents expressing an autosomal recessive trait are both homozygous recessive, so all of their offspring will always be affected."}, {"exam": 2, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "Why are human inheritance patterns studied using pedigree analysis rather than controlled experimental crosses?", "choices": ["Humans have long generation times, fewer offspring, and ethical constraints.", "Human chromosomes do not undergo independent assortment during meiosis.", "Human DNA cannot be amplified by PCR or analyzed using restriction enzymes.", "Human traits are controlled exclusively by X-linked genes rather than autosomes."], "answer": [0], "explanation": "Pedigree analysis tracks traits across family generations because humans have long generation times, fewer offspring, and ethical limits on controlled matings."}, {"exam": 2, "lecture": "Lecture 10: Transcription", "type": "tf", "question": "Unlike eukaryotic pre-mRNA, prokaryotic mRNA released upon transcription termination is immediately ready for translation.", "choices": ["True", "False"], "answer": [0], "explanation": "True: prokaryotic mRNA is immediately ready for translation after termination, whereas eukaryotic pre-mRNA requires 5' capping, polyadenylation, and splicing."}, {"exam": 2, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "What does the wildtype cystic fibrosis gene encode, and what happens in homozygous recessive individuals?", "choices": ["A DNA proofreading polymerase; loss causes frequent mismatch errors.", "An oxygen-carrying hemoglobin subunit; loss causes red blood cell sickling.", "A Cl- transport membrane protein; loss causes thick mucus buildup in organs.", "A thymine dimer nuclease; loss leads to accumulation of UV-induced mutations.", "A melanin synthesis enzyme; loss prevents pigment deposition in hair and skin."], "answer": [2], "explanation": "The normal cystic fibrosis allele codes for a membrane protein for Cl- transport, and homozygous recessive individuals build up thick mucus in the pancreas, lungs, and digestive tract."}, {"exam": 2, "lecture": "Lecture 11: Translation", "type": "mc", "question": "How does deleting three nucleotides from a gene's coding sequence differ from deleting one nucleotide?", "choices": ["Deleting three nucleotides causes a frameshift affecting every downstream codon.", "Deleting three nucleotides removes one codon without shifting the reading frame of surrounding codons.", "Deleting one nucleotide removes a single amino acid while leaving downstream codons unchanged.", "Neither deletion alters the reading frame as long as it occurs after the AUG start codon."], "answer": [1], "explanation": "An insertion or deletion that is a multiple of 3 avoids a frameshift, adding or removing codons while leaving codons before and after unchanged."}, {"exam": 2, "lecture": "Lecture 14: DNA Technology", "type": "tf", "question": "In agarose gel electrophoresis, smaller DNA molecules travel faster and further through the polysaccharide pore meshwork than larger ones.", "choices": ["True", "False"], "answer": [0], "explanation": "Smaller nucleic acids pass through the agarose pore meshwork more easily and rapidly than larger fragments, causing smaller molecules to travel further."}, {"exam": 2, "lecture": "Lecture 8: DNA Replication", "type": "tf", "question": "Both the leading strand and the lagging strand require an RNA primer synthesized by primase and DNA ligase to repair backbone nicks after primer replacement.", "choices": ["True", "False"], "answer": [0], "explanation": "Slides 19 and 20 show both strands start with an RNA primer made by primase and require DNA ligase to repair backbone nicks after RNA primer replacement."}, {"exam": 2, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "In the fluid mosaic model of biological membranes, what does the 'fluid' property specifically refer to?", "choices": ["Liquid water trapped inside the hydrophobic bilayer core", "Membrane lipids and proteins moving laterally within the membrane", "Constant breakdown and resynthesis of phospholipids by lysosomes", "Rigid alignment of cholesterol rings preventing any molecular motion"], "answer": [1], "explanation": "Membranes are fluid because phospholipids and membrane proteins are not fixed in position and move by lateral diffusion (and flip-flop for lipids)."}, {"exam": 2, "lecture": "Lecture 1: Macromolecules", "type": "tf", "question": "True or False: Glycogen is more branched than starch and stores excess carbohydrates in animal liver and muscle cells.", "choices": ["True", "False"], "answer": [0], "explanation": "In animals, excess carbohydrates are stored in the liver and muscle as glycogen, which is more branched than plant starch."}, {"exam": 2, "lecture": "Lecture 12: Genetics Part I", "type": "tf", "question": "In genetics, each fertilization event is an independent event whose probabilities are unaffected by previous offspring.", "choices": ["True", "False"], "answer": [0], "explanation": "Like tossing a coin, each fertilization is an independent event unaffected by prior outcomes, with all possible outcome probabilities summing to 1."}, {"exam": 2, "lecture": "Lecture 5: Meiosis", "type": "tf", "question": "During Anaphase I of meiosis, sister chromatids are separated and pulled to opposite poles of the cell.", "choices": ["True", "False"], "answer": [1], "explanation": "Slide 9 states that Anaphase I separates homologous chromosomes while sister chromatids remain linked until Anaphase II."}, {"exam": 2, "lecture": "Lecture 11: Translation", "type": "mc", "question": "What directly happens when a stop codon enters the A-site during translation termination?", "choices": ["A special tRNA carrying no amino acid binds the stop codon and shifts to the P-site.", "The ribosome reads past the stop codon into the 3' UTR until reaching the poly-A tail.", "A release factor binds the stop codon and hydrolyzes the bond between the P-site tRNA and polypeptide.", "The bond between the A-site tRNA and the polypeptide is hydrolyzed using ATP.", "The large subunit hydrolyzes the mRNA stop codon before the polypeptide is released."], "answer": [2], "explanation": "When a stop codon reaches the A-site, a release factor binds it and causes hydrolysis of the bond between the P-site tRNA and the polypeptide, releasing the protein."}, {"exam": 2, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Which structural feature distinguishes phospholipids from fats (triglycerides)?", "choices": ["Phospholipids contain four fused carbon rings instead of glycerol.", "Phospholipids have three fatty acid chains attached to a carboxyl group.", "Phospholipids have two fatty acids, a phosphate group, and a small hydrophilic group.", "Phospholipids are completely hydrophobic and cannot interact with water.", "Phospholipids are polymers of amino acids joined by ester linkages.", "Phospholipids form single-layered micelles inside biological cell membranes."], "answer": [2], "explanation": "Phospholipids consist of glycerol, two fatty acids, a negatively charged phosphate group, and an attached small hydrophilic group."}, {"exam": 2, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "In pea plant crosses, what describes all F1 progeny produced by crossing two true-breeding parents that differ in a single character?", "choices": ["Monohybrids heterozygous for that character", "Dihybrids carrying two distinct loci for that character", "True-breeding plants expressing an intermediate trait", "Homozygous for the dominant trait"], "answer": [0], "explanation": "All F1 offspring from crossing two true-breeding parents differing in one character are monohybrids, meaning they are heterozygous for that character."}, {"exam": 2, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Why does heating a protein typically cause it to lose its biological function?", "choices": ["Denaturation disrupts the protein's 3-D structure required for function.", "Heat breaks all peptide bonds along the polypeptide backbone.", "Heat converts the 20 amino acids into nitrogenous bases.", "Denaturation forces the polypeptide to fold into a more active shape."], "answer": [0], "explanation": "Heating causes denaturation—the loss of a protein's essential 3-D structure—resulting in loss of protein function."}, {"exam": 2, "lecture": "Lecture 11: Translation", "type": "sata", "question": "Which steps of translation explicitly require GTP according to the lecture?", "choices": ["Binding of the large ribosomal subunit during initiation", "Attachment of the small ribosomal subunit to mRNA during initiation", "Codon recognition at the A-site during elongation", "Translocation of the peptidyl-tRNA from the A-site to the P-site"], "answer": [0, 2, 3], "explanation": "GTP is required for large subunit binding in initiation, as well as codon recognition and translocation during the elongation cycle."}, {"exam": 2, "lecture": "Lecture 11: Translation", "type": "sata", "question": "Which statements accurately describe key properties of the genetic code?", "choices": ["The codon AUG codes for methionine and acts as the start codon.", "There is only one stop codon that signals the ribosome to terminate.", "Most amino acids are specified by more than one codon (redundancy).", "AUG establishes the reading frame for translating an mRNA.", "Each codon specifies a pair of amino acids depending on the tRNA."], "answer": [0, 2, 3], "explanation": "AUG specifies methionine and sets the reading frame, three stop codons signal termination, and genetic code redundancy means most amino acids have multiple codons."}, {"exam": 2, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "In a pedigree, a rare trait does not skip generations, affects more females than males, and is passed from an affected father to every one of his daughters. Which pattern is this?", "choices": ["X-linked recessive", "Polygenic inheritance", "X-linked dominant", "Autosomal recessive", "Autosomal dominant"], "answer": [2], "explanation": "An X-linked dominant trait does not skip generations, affects more females than males, and is inherited by all daughters of an affected father."}, {"exam": 2, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "Why does each FADH2 molecule generate fewer ATP (1.5 ATP) than each NADH molecule (2.5 ATP) during oxidative phosphorylation?", "choices": ["FADH2 donates electrons directly to Complex IV, bypassing Complexes I and III.", "FADH2 has lower free energy and enters the ETC at a lower level via Complex II.", "FADH2 carries only one electron to coenzyme Q instead of two electrons.", "FADH2 inhibits proton pumping at Complex III while activating Complex II."], "answer": [1], "explanation": "FADH2 has lower free energy than NADH and enters the electron transport chain at a lower energy level via Complex II, which does not pump protons."}, {"exam": 2, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "During one cycle of the Na+/K+ ATPase pump, what directly causes the shape change that releases Na+ outside the cell?", "choices": ["Extracellular K+ binding to the pump before ATP hydrolysis", "Passive diffusion of Na+ down its concentration gradient", "Removal of the phosphate group (Pi) from the pump", "Hydrolysis of ATP and transfer of Pi to the pump after cytoplasmic Na+ binds", "Opening of a hydrophilic aquaporin channel inside the pump"], "answer": [3], "explanation": "After cytoplasmic Na+ binds, ATP is hydrolyzed and Pi is transferred to the pump, causing it to change shape and release Na+ outside."}, {"exam": 2, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "What is the composition of telomerase, and in which human cells is it active?", "choices": ["Protein only; active in germ cells, stem cells, and somatic cells", "RNA and protein; active only in germ cells and stem cells", "RNA only; active in somatic skin and liver cells", "Protein only; active in all dividing somatic cells", "DNA and lipid; active only in neurons"], "answer": [1], "explanation": "Slide 43 states that telomerase consists of RNA and protein and is only active in germ cells and stem cells (not in somatic cells)."}, {"exam": 2, "lecture": "Lecture 9: Cellular Respiration", "type": "tf", "question": "Like most glycolytic enzymes, phosphofructokinase (PFK) catalyzes its reaction reversibly in both directions.", "choices": ["True", "False"], "answer": [1], "explanation": "False: unlike most enzymes that work in both directions, phosphofructokinase catalyzes its reaction in only one direction, making it a key regulator."}, {"exam": 2, "lecture": "Lecture 9: Cellular Respiration", "type": "sata", "question": "Which statements accurately distinguish substrate-level phosphorylation from oxidative phosphorylation?", "choices": ["Substrate-level phosphorylation produces over 90% of cellular ATP.", "Substrate-level phosphorylation transfers a phosphate from a substrate directly to ADP.", "Oxidative phosphorylation occurs in both glycolysis and the citric acid cycle.", "Oxidative phosphorylation uses chemiosmosis to power ATP synthase.", "Substrate-level phosphorylation occurs during glycolysis and the citric acid cycle."], "answer": [1, 3, 4], "explanation": "Substrate-level phosphorylation transfers a substrate phosphate directly to ADP in glycolysis and the citric acid cycle, whereas oxidative phosphorylation uses chemiosmosis at ATP synthase."}, {"exam": 2, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "Which scenario illustrates pleiotropy rather than polygenic inheritance or epistasis?", "choices": ["One gene determines whether pigment from a second gene is deposited in fur.", "Two alleles at one locus produce a blended intermediate phenotype in heterozygotes.", "A single gene determines pea flower colour and also affects seed coat colour.", "Three separate genes contribute additively to human skin pigmentation."], "answer": [2], "explanation": "Pleiotropy is the ability of a single gene to have multiple phenotypic effects, such as one pea gene affecting both flower colour and seed coat colour."}, {"exam": 2, "lecture": "Lecture 3: Membrane & Transport", "type": "tf", "question": "True or False: During osmosis, water moves passively across a semi-permeable membrane toward the area with lower solute concentration.", "choices": ["True", "False"], "answer": [1], "explanation": "During osmosis, water moves passively to the area of higher solute concentration (lower water concentration) until solutions become isotonic."}, {"exam": 2, "lecture": "Lecture 5: Meiosis", "type": "mc", "question": "How does crossing over produce recombinant chromosomes during Prophase I?", "choices": ["Special proteins cut one paternal and one maternal chromatid at the same site and join non-sister chromatids", "Random orientation at the metaphase plate fuses maternal and paternal centromeres", "Spindle fibers break centromeres and swap entire sister chromatids", "Homologous chromosomes replicate a second time before Metaphase I"], "answer": [0], "explanation": "Slides 45 and 46 explain that special proteins cut homologous paternal and maternal chromatids at the same location and join non-sister chromatids together."}, {"exam": 2, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "Which statement accurately describes irreversible enzyme inhibitors such as nerve gas or penicillin?", "choices": ["They act like ethanol in treating antifreeze poisoning", "They are easily displaced by adding excess substrate", "They attach to the enzyme by a covalent linkage", "They bind by weak non-covalent bonds to regulate normal metabolism"], "answer": [2], "explanation": "Slide 26 identifies nerve gas, penicillin, and some poisons as irreversible inhibitors that attach via a covalent linkage."}, {"exam": 2, "lecture": "Lecture 14: DNA Technology", "type": "sata", "question": "Which features are incorporated into engineered plasmid vectors used for molecular cloning?", "choices": ["A selectable marker gene, such as antibiotic resistance", "An agarose polysaccharide meshwork for DNA separation", "A known origin of replication", "A region containing many known restriction sites", "A known promoter to drive expression of the inserted gene", "A gene encoding thermostable Taq polymerase for PCR"], "answer": [0, 2, 3, 4], "explanation": "Engineered cloning plasmids contain a known origin of replication, known genes like antibiotic resistance (selectable marker), a multiple-restriction-site region, and a known promoter."}, {"exam": 2, "lecture": "Lecture 7: Enzymes", "type": "tf", "question": "Cooperativity requires a non-substrate regulator molecule binding to an allosteric site on a single-polypeptide enzyme.", "choices": ["True", "False"], "answer": [1], "explanation": "Slide 36 states that cooperativity occurs in multi-polypeptide enzymes with no regulator or allosteric site, as substrate binding at one active site increases binding at other active sites."}, {"exam": 2, "lecture": "Lecture 4: Mitosis", "type": "mc", "question": "How does cytokinesis occur in plant cells, which lack centrosomes and cannot pinch inward?", "choices": ["Non-kinetochore microtubules pull the cell wall apart", "The nuclear envelope divides directly into two cell walls", "Vesicles carrying cell wall material fuse to form a cell plate", "A cleavage furrow of tubulin contracts inward", "Centrioles assemble a new cell membrane at the equator"], "answer": [2], "explanation": "Slides 16 and 18 state that plant cells lack centrosomes and form a cell plate when vesicles carrying cell wall material fuse."}, {"exam": 2, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which pairing correctly matches an organism group with its cell wall composition?", "choices": ["Fungi — peptidoglycan", "Bacteria — chitin", "Fungi — chitin", "Animals — cellulose"], "answer": [2], "explanation": "Fungal cell walls contain chitin, bacterial cell walls contain peptidoglycan, plant and algal cell walls contain cellulose, and animal cells lack cell walls."}, {"exam": 2, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "How are RNA primers removed and replaced with DNA during replication?", "choices": ["Helicase strips away the RNA primers before DNA synthesis begins", "DNA ligase excises RNA nucleotides and inserts deoxyribonucleotides", "A different DNA polymerase replaces the RNA primers with DNA", "Primase reverses direction to convert its own RNA primer into DNA"], "answer": [2], "explanation": "Slide 36 notes that in Step #4, a different DNA polymerase from the one that synthesized the rest of the DNA replaces RNA primers with DNA."}, {"exam": 2, "lecture": "Lecture 5: Meiosis", "type": "sata", "question": "Which statements accurately describe Meiosis II?", "choices": ["Cytokinesis II yields 4 haploid cells", "Ploidy remains haploid (n -> n)", "It separates sister chromatids", "Homologous chromosomes pair up to form tetrads in Prophase II"], "answer": [0, 1, 2], "explanation": "Slides 10 and 27 show Meiosis II separates sister chromatids, maintains ploidy (n -> n), aligns chromosomes in single file, and yields 4 haploid cells."}, {"exam": 2, "lecture": "Lecture 10: Transcription", "type": "mc", "question": "During transcription elongation, how does RNA polymerase join each incoming ribonucleotide to the growing mRNA strand?", "choices": ["It attaches the 3'-OH of the incoming nucleotide to the 5'-phosphate of the RNA.", "It reads the template 5' to 3' and adds nucleotides to the 5' end.", "It forms hydrogen bonds between the ribose sugars of adjacent nucleotides.", "It attaches the 5'-phosphate of the growing RNA to the 3'-OH of the incoming nucleotide.", "It links the 5'-phosphate of the incoming nucleotide to the free 3'-OH of the growing RNA."], "answer": [4], "explanation": "RNA polymerase reads the template 3' to 5' and forms a phosphodiester bond between the incoming nucleotide's 5'-phosphate and the growing strand's free 3'-OH end."}, {"exam": 2, "lecture": "Lecture 10: Transcription", "type": "mc", "question": "Which statement correctly describes introns and exons during eukaryotic pre-mRNA splicing?", "choices": ["Exons are non-coding sequences removed in the nucleus, while introns are retained.", "Introns are coding sequences that remain in mature mRNA, while exons are spliced out.", "Introns are non-coding sequences removed by splicing, while coding exons remain.", "Both introns and exons are translated, after which introns are removed from the protein."], "answer": [2], "explanation": "In the nucleus, RNA splicing removes non-coding introns from pre-mRNA and joins the coding exons together."}, {"exam": 2, "lecture": "Lecture 4: Mitosis", "type": "mc", "question": "What is the kinetochore?", "choices": ["A ring of actin microfilaments that pinches animal cells", "A pair of centrioles that organizes the mitotic spindle", "The DNA and histone complex making up chromatin", "Proteins at the centromere where spindle microtubules attach"], "answer": [3], "explanation": "Slide 9 defines the kinetochore as proteins at the centromere where mitotic spindle microtubules attach."}, {"exam": 3, "lecture": "Lecture 3: Membrane & Transport", "type": "sata", "question": "Which transport mechanisms require an input of cellular energy?", "choices": ["Osmosis of water through aquaporin channels", "Pumping Na+ out and K+ into a cell via the Na+/K+ ATPase", "Secretion of antibodies by B-cells via exocytosis", "Facilitated diffusion of glucose down its concentration gradient via a carrier", "Engulfing bacteria by phagocytosis or gulping fluid by pinocytosis"], "answer": [1, 2, 4], "explanation": "Active transport (Na+/K+ ATPase) and bulk transport (exocytosis, phagocytosis, pinocytosis) require energy, whereas osmosis and facilitated diffusion are passive."}, {"exam": 3, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "How was rotation of the gamma subunit of ATP synthase directly demonstrated, and what drives this rotation?", "choices": ["By attaching a radioactive NADH molecule; driven by proton flow from matrix to intermembrane space.", "By attaching a fluorescent cytochrome c; driven by direct substrate-level phosphorylation.", "By attaching a fluorescent actin filament; driven by passive H+ diffusion from intermembrane space to matrix.", "By attaching a motor protein; driven by active H+ pumping through ATP synthase."], "answer": [2], "explanation": "Attaching a long fluorescent actin filament proved gamma-subunit rotation, which is powered by passive H+ diffusion from the intermembrane space to the matrix."}, {"exam": 3, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Which pairing correctly identifies the three types of RNA and their roles in protein synthesis?", "choices": ["mRNA forms ribosome structure; tRNA is transcribed from proteins; rRNA carries amino acids.", "rRNA directs transcription; mRNA acts as a delivery vehicle; tRNA forms the nuclear lamina.", "tRNA stores heritable genes; rRNA copies DNA directly; mRNA forms peptide bonds.", "mRNA stores genes in chromosomes; rRNA delivers lipids; tRNA catalyzes replication.", "rRNA directs translation; tRNA makes up the ribosome; mRNA delivers fatty acids.", "mRNA directs protein synthesis (translation); tRNA is a delivery vehicle; rRNA forms ribosome structure."], "answer": [5], "explanation": "mRNA directs protein synthesis via translation, tRNA acts as a delivery vehicle during protein synthesis, and rRNA makes up ribosome structure."}, {"exam": 3, "lecture": "Lecture 13: Genetics Part II", "type": "tf", "question": "Dominant alleles causing lethal diseases are more common than lethal recessive alleles because a single dominant copy always causes disease.", "choices": ["True", "False"], "answer": [1], "explanation": "Dominant alleles causing lethal diseases are much rarer than lethal recessive alleles because death before reproductive age prevents the dominant allele from being passed on."}, {"exam": 3, "lecture": "Lecture 10: Transcription", "type": "tf", "question": "In DNA, both strands can serve as a template strand for different genes because RNA polymerase reads either strand in the 3'-to-5' direction, effectively doubling storage capacity.", "choices": ["True", "False"], "answer": [0], "explanation": "True: RNA polymerase reads 3' to 5' on either DNA strand, allowing both strands to act as template or coding strands and doubling information storage."}, {"exam": 3, "lecture": "Lecture 7: Enzymes", "type": "sata", "question": "Which statements accurately describe metabolism, free energy, and enzyme catalysis?", "choices": ["Metabolism is all catabolic and anabolic pathways combined", "Spontaneous reactions always occur rapidly enough in cells without enzymes", "Free energy is the portion of a system's energy available to do work", "Enzymes increase the free energy available in the reactants", "Lowering activation energy increases the number of molecules with enough energy to react"], "answer": [0, 2, 4], "explanation": "Slides 2, 7, and 8 define metabolism as all catabolic and anabolic pathways, free energy as energy available for work, and note that lowering EA increases reactive molecules."}, {"exam": 3, "lecture": "Lecture 10: Transcription", "type": "sata", "question": "Which statements accurately describe eukaryotic pre-mRNA processing in the nucleus?", "choices": ["A poly-A tail of 50–200 adenine nucleotides is added to the 5' end.", "A modified guanine nucleotide is added as a cap at the 5' end.", "Introns are removed by RNA splicing to produce mature mRNA.", "Exons are excised in the nucleus while introns are exported for translation.", "A poly-A tail of 50–200 adenine nucleotides is added to the 3' end."], "answer": [1, 2, 4], "explanation": "Eukaryotic pre-mRNA processing in the nucleus adds a modified guanine 5' cap, a 50–200 adenine poly-A tail at the 3' end, and splices out introns."}, {"exam": 3, "lecture": "Lecture 5: Meiosis", "type": "tf", "question": "In humans, the biological father determines the genetic sex of the offspring because eggs carry only an X chromosome while sperm carry either an X or a Y chromosome.", "choices": ["True", "False"], "answer": [0], "explanation": "Slide 5 notes that females are XX (eggs carry only X) and males are XY (sperm carry X or Y), so the biological father determines sex."}, {"exam": 3, "lecture": "Lecture 5: Meiosis", "type": "mc", "question": "During which stage of meiosis do homologous chromosomes pair up through synapsis to form a tetrad?", "choices": ["Anaphase I", "Metaphase I", "Prophase I", "Prophase II"], "answer": [2], "explanation": "Slide 9 states that homologous chromosomes pair up to form a tetrad through synapsis during Prophase I."}, {"exam": 3, "lecture": "Lecture 11: Translation", "type": "sata", "question": "Which statements are true regarding the process of translation?", "choices": ["Translation takes place in the cytoplasm.", "The ribosome reads the mRNA transcript in the 5'-to-3' direction.", "Initiation, elongation, and termination occur without any protein factors.", "All three stages of translation require protein factors and energy.", "The ribosome reads the mRNA transcript in the 3'-to-5' direction."], "answer": [0, 1, 3], "explanation": "Translation happens in the cytoplasm, reads mRNA from 5' to 3', and requires protein factors and energy across initiation, elongation, and termination."}, {"exam": 3, "lecture": "Lecture 10: Transcription", "type": "mc", "question": "Assume transcription starts immediately after the TATA box (5'-TATAAAA-3') on the coding strand: 5'-CGTATAAAAGATGCCCAG-3'. What mRNA sequence is produced?", "choices": ["3'-GAUGCCCAG-5'", "5'-CUACGGGUC-3'", "5'-GAUGCCCAG-3'", "5'-GATGCCCAG-3'", "5'-AUGCCCAG-3'"], "answer": [2], "explanation": "Reading the complementary template strand (3'-CTACGGGTC-5') from 3' to 5' after the TATA box produces 5'-GAUGCCCAG-3', matching the coding strand with U for T."}, {"exam": 3, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "Which ETC component is lipid-soluble within the inner mitochondrial membrane, and which contains cytochromes and transfers electrons directly to O2?", "choices": ["Cytochrome c is lipid-soluble; Complex I transfers electrons to O2.", "Complex II is lipid-soluble; Complex III transfers electrons to O2.", "Coenzyme Q is lipid-soluble; cytochrome c transfers electrons directly to O2.", "Complex III is lipid-soluble; Complex IV transfers electrons to coenzyme Q.", "Coenzyme Q is lipid-soluble; Complex IV (cytochrome oxidase) transfers electrons to O2."], "answer": [4], "explanation": "Coenzyme Q (ubiquinone) moves within the lipid bilayer, whereas cytochrome-containing Complex IV (cytochrome oxidase) transfers electrons to O2 to form H2O."}, {"exam": 3, "lecture": "Lecture 9: Cellular Respiration", "type": "sata", "question": "Which totals accurately reflect the complete oxidation of one glucose molecule in cellular respiration?", "choices": ["6 CO2 released (2 from pyruvate oxidation and 4 from the citric acid cycle)", "4 ATP produced by oxidative phosphorylation and 28 ATP by substrate-level phosphorylation", "10 NADH yielding approximately 25 ATP (2.5 ATP per NADH)", "2 FADH2 yielding approximately 3 ATP (1.5 ATP per FADH2)", "12 NADH yielding approximately 30 ATP across glycolysis and the citric acid cycle", "32 total ATP (2 from glycolysis, 2 from the citric acid cycle, and 28 from the ETC)"], "answer": [0, 2, 3, 5], "explanation": "Per glucose, cellular respiration releases 6 CO2 and yields ~32 ATP: 2 each by substrate-level phosphorylation in glycolysis and the citric acid cycle, plus 28 via the ETC (10 NADH → 25 ATP, 2 FADH2 → 3 ATP)."}, {"exam": 3, "lecture": "Lecture 5: Meiosis", "type": "mc", "question": "If a species has a diploid cell with 6 chromosomes (3 pairs), what is its haploid number (n) and what forms when two gametes fuse?", "choices": ["n = 3; two diploid gametes fuse to form a diploid zygote", "n = 2; two haploid gametes fuse to form a diploid zygote", "n = 12; two diploid gametes fuse to form a haploid zygote", "n = 3; two haploid gametes fuse to form a diploid zygote", "n = 6; two gametes fuse to form a haploid zygote", "n = 6; two haploid gametes fuse to form a diploid zygote"], "answer": [3], "explanation": "Slides 6 and 7 show that a diploid cell with 6 chromosomes (3 pairs) has n = 3, and fertilization fuses 2 haploid gametes into a diploid zygote."}, {"exam": 3, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "In the metabolic pathway converting threonine to isoleucine, how does feedback inhibition regulate the pathway?", "choices": ["Isoleucine acts as an allosteric inhibitor of the first enzyme, threonine deaminase", "Isoleucine covalently destroys threonine deaminase permanently", "Threonine deaminase acts as an allosteric activator of isoleucine", "Threonine acts as a competitive activator of the final enzyme"], "answer": [0], "explanation": "Slide 34 explains that isoleucine (the end product) acts as an allosteric inhibitor of the first enzyme in the pathway (threonine deaminase)."}, {"exam": 3, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "Which membrane protein example illustrates intercellular joining between adjacent cells?", "choices": ["A, B, O blood type surface markers", "Desmosomes and tight junctions", "Insulin receptors triggering glucose uptake", "Aquaporin water channels", "Integrins linking the cytoskeleton to the ECM"], "answer": [1], "explanation": "Desmosomes and tight junctions mediate intercellular joining, whereas ABO markers do recognition, integrins stabilize membranes, and insulin receptors transduce signals."}, {"exam": 3, "lecture": "Lecture 2: The Cell", "type": "tf", "question": "True or False: Peroxisomes are enclosed by a single phospholipid bilayer, whereas both mitochondria and chloroplasts have a double phospholipid bilayer.", "choices": ["True", "False"], "answer": [0], "explanation": "Peroxisomes are surrounded by a single phospholipid bilayer, whereas mitochondria and chloroplasts are surrounded by a double phospholipid bilayer."}, {"exam": 3, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "Which statement accurately defines the term 'wildtype' in genetics?", "choices": ["It refers strictly to traits carried on the human X chromosome.", "It describes any lethal recessive allele maintained by malaria resistance.", "It is the phenotype most commonly observed in natural populations.", "It always refers to a dominant allele present at 100% frequency."], "answer": [2], "explanation": "Wildtype is the phenotype most commonly observed in natural populations, and either dominant or recessive alleles can be more common depending on the gene."}, {"exam": 3, "lecture": "Lecture 11: Translation", "type": "mc", "question": "Which of the following ranks base-pair substitutions from LEAST to MOST likely to severely disrupt protein function?", "choices": ["Missense (hydrophobic → hydrophilic) < silent < nonsense", "Nonsense < missense (acidic → acidic) < silent", "Silent < nonsense < missense (acidic → acidic)", "Silent < missense (acidic → acidic) < missense (hydrophobic → hydrophilic) < nonsense", "Silent < missense (hydrophobic → hydrophilic) < missense (acidic → acidic) < nonsense"], "answer": [3], "explanation": "Silent mutations change no amino acid, conservative missense (acidic to acidic) alters little, nonconservative missense (hydrophobic to hydrophilic) alters properties, and nonsense truncates the polypeptide."}, {"exam": 3, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "In cellular respiration pathways regulated by allosteric enzymes, how do ATP and AMP affect enzyme activity?", "choices": ["ATP acts as an irreversible covalent inhibitor, while AMP is a cofactor", "Both ATP and AMP act as allosteric activators", "ATP acts as a competitive substrate, while AMP denatures the enzyme", "ATP acts as an allosteric activator, while AMP acts as an allosteric inhibitor", "ATP acts as an allosteric inhibitor, while AMP acts as an allosteric activator", "Both ATP and AMP act as allosteric inhibitors"], "answer": [4], "explanation": "Slide 35 states that in cellular respiration pathways, ATP acts as an allosteric inhibitor and AMP acts as an allosteric activator."}, {"exam": 3, "lecture": "Lecture 7: Enzymes", "type": "mc", "question": "Human enzymes are typically most active at 35-40°C. What happens to reaction rate as temperature rises up to this range and then goes well above it?", "choices": ["Rate increases indefinitely as more molecules overcome EA", "Rate drops continuously because higher temperature weakens H-bonds at all temperatures", "Rate decreases until 35-40°C, then increases sharply above 40°C", "Rate stays constant until 40°C because EA is unaffected by temperature", "Rate increases from higher kinetic energy and collision frequency, then drops as the enzyme denatures"], "answer": [4], "explanation": "Slides 23 and 24 explain that rising temperature increases kinetic energy, collisions, and molecules overcoming EA, while higher temperatures denature the enzyme."}, {"exam": 3, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which enzymes operate inside the nucleus to copy DNA and produce RNA?", "choices": ["DNA polymerase for DNA replication and RNA polymerase for transcription", "RNA polymerase for replication and hydrolytic enzymes for translation", "DNA polymerase for transcription and rRNA for peptide synthesis", "ATP synthase for DNA replication and RNA polymerase for phagocytosis"], "answer": [0], "explanation": "Inside the nucleus, DNA polymerase carries out DNA replication and RNA polymerase carries out RNA synthesis (transcription)."}, {"exam": 3, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "What specific molecular change distinguishes sickle-cell hemoglobin from normal (wildtype) hemoglobin?", "choices": ["Formation of a thymine dimer that blocks Cl- ion transport", "Inactivation of the X chromosome carrying the hemoglobin gene", "Deletion of an entire chromosome arm containing the hemoglobin locus", "Insertion of three extra codons into the hemoglobin mRNA transcript", "A point mutation changing mRNA from GAA to GUA, substituting Val for Glu"], "answer": [4], "explanation": "Sickle-cell anemia is caused by a point mutation (DNA CTT to CAT, mRNA GAA to GUA) that substitutes valine (Val) for glutamic acid (Glu) in hemoglobin."}, {"exam": 3, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "In the PTC tasting genotyping workflow, why is an undigested (U) PCR sample run on the gel alongside a BsrUI-digested (UD) sample?", "choices": ["To replace the DNA ladder when estimating fragment sizes", "To calibrate the thermal cycler temperature during primer annealing", "To compare the uncut full-length PCR product with BsrUI-cleaved fragments", "To amplify the recessive t allele separately from the dominant T allele"], "answer": [2], "explanation": "Running undigested (U) and digested (UD) PCR products side by side lets you compare the uncut amplicon against fragments cleaved at the T allele's BsrUI site."}, {"exam": 3, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "Which sequence accurately traces the pathway of proteins secreted out of a cell by exocytosis?", "choices": ["ER -> transport vesicle -> Golgi apparatus -> transport vesicle -> plasma membrane", "Golgi apparatus -> transport vesicle -> smooth ER -> plasma membrane -> lysosome", "Plasma membrane -> transport vesicle -> Golgi apparatus -> rough ER -> outside", "Nucleolus -> nuclear pore -> food vacuole -> Golgi apparatus -> plasma membrane", "Free ribosome -> peroxisome -> transport vesicle -> plasma membrane -> Golgi", "Rough ER -> central vacuole -> contractile vacuole -> plasma membrane"], "answer": [0], "explanation": "Secreted proteins follow ER -> vesicle -> Golgi -> vesicle -> plasma membrane, where the vesicle fuses and flips inside out to release its contents."}, {"exam": 3, "lecture": "Lecture 11: Translation", "type": "mc", "question": "A base-pair substitution changes DNA template codon 3'-CCG-5' (mRNA 5'-GGC-3', Glycine) to 3'-CCA-5' (mRNA 5'-GGU-3', Glycine). What type of mutation is this?", "choices": ["Nonsense mutation", "Missense mutation", "Frameshift deletion", "Non-frameshift insertion", "Silent mutation", "Frameshift substitution"], "answer": [4], "explanation": "Because the base-pair substitution changes the codon without changing the encoded amino acid (Glycine), it is a silent mutation."}, {"exam": 3, "lecture": "Lecture 11: Translation", "type": "mc", "question": "During translation elongation, what happens immediately after a peptide bond forms between the growing chain and the amino acid in the A-site?", "choices": ["Translocation moves the tRNA carrying the growing peptide from the A-site to the P-site.", "Translocation moves the empty tRNA from the E-site to the A-site.", "The growing polypeptide moves from the P-site to the E-site without moving the tRNA.", "A release factor enters the P-site to hydrolyze the empty tRNA."], "answer": [0], "explanation": "After peptide bond formation transfers the chain to the A-site tRNA, GTP-driven translocation moves that peptidyl-tRNA to the P-site (and the empty tRNA to the E-site)."}, {"exam": 3, "lecture": "Lecture 3: Membrane & Transport", "type": "tf", "question": "True or False: Cholesterol always makes biological membranes more fluid, regardless of whether temperature increases or decreases.", "choices": ["True", "False"], "answer": [1], "explanation": "Cholesterol buffers membrane fluidity in both directions: preventing excessive fluidity as temperatures rise and preventing excessive rigidity as temperatures fall."}, {"exam": 3, "lecture": "Lecture 8: DNA Replication", "type": "sata", "question": "Which statements accurately describe DNA structure and replication enzymes?", "choices": ["Nitrogenous base pairs sit on the outside of the DNA helix", "Primase is an RNA polymerase that makes ~5-10 nucleotide primers", "Purines pair with pyrimidines: A-T forms 2 H-bonds and G-C forms 3 H-bonds", "The two strands of a DNA helix are antiparallel", "DNA synthesis is a catabolic process that releases energy", "Polymers are formed by linking the phosphate of one nucleotide to the pentose of the next"], "answer": [1, 2, 3, 5], "explanation": "Slides 4, 5, 13, 15, and 17 confirm A-T (2 H-bonds)/G-C (3 H-bonds), antiparallel strands, phosphate-to-pentose phosphodiester bonds, and primase as an RNA polymerase making ~5-10 nt primers."}, {"exam": 3, "lecture": "Lecture 4: Mitosis", "type": "mc", "question": "Which set of events characterizes telophase of mitosis?", "choices": ["Sister chromatids separate and move toward opposite poles", "DNA replicates and organelles duplicate before division", "Chromosomes align in single file along the metaphase plate", "Spindle fibers disassemble, nuclear envelopes reform, and chromosomes uncoil", "Chromosomes condense, centrosomes separate, and nucleoli disappear"], "answer": [3], "explanation": "Slides 14 and 17 describe telophase as spindle microtubule disassembly, nuclear envelope reformation, and chromosome de-condensation (uncoiling)."}, {"exam": 3, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "In a dihybrid cross between two YyRr pea plants, what is the probability of obtaining an offspring with genotype yyRR?", "choices": ["3/16", "1/8", "1/4", "1/2", "1/16", "9/16"], "answer": [4], "explanation": "Treating Yy x Yy and Rr x Rr as independent monohybrid crosses gives 1/4 for yy multiplied by 1/4 for RR, equaling 1/16."}, {"exam": 3, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "How do cilia and flagella differ in structure and movement?", "choices": ["Both are built from actin monomers, but cilia are longer and fewer per cell.", "Flagella move like oars and line the respiratory tract to move liquids.", "Cilia are short, numerous, and move like oars; flagella are long, few, and wavelike.", "Cilia move in a wavelike motion on sperm cells, whereas flagella drive streaming.", "Flagella are constructed from keratin, while cilia are constructed from tubulin.", "Cilia are absent in eukaryotes and found only in photosynthetic bacteria."], "answer": [2], "explanation": "Both are built from tubulin microtubules, with short, numerous oar-like cilia (e.g., respiratory lining, Paramecium) and long, few wavelike flagella (e.g., sperm)."}, {"exam": 3, "lecture": "Lecture 1: Macromolecules", "type": "tf", "question": "True or False: Because RNA is single-stranded, an RNA molecule cannot fold to form complementary base-paired regions.", "choices": ["True", "False"], "answer": [1], "explanation": "Although RNA is single-stranded, it can fold and complement itself or bind to complementary regions on other RNA strands."}, {"exam": 3, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "How do ATP, AMP, and citrate allosterically regulate phosphofructokinase (PFK) in glycolysis?", "choices": ["ATP and citrate are negative regulators; AMP is a positive regulator.", "AMP and citrate are negative regulators; ATP is a positive regulator.", "ATP is a negative regulator; AMP and citrate are positive regulators.", "Citrate is a negative regulator; ATP and AMP are positive regulators."], "answer": [0], "explanation": "PFK is allosterically inhibited by high ATP and citrate (signaling abundant energy/intermediates) and activated by AMP (signaling low energy)."}, {"exam": 3, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "During initiation of DNA replication, what forms when helicases unwind DNA at an origin of replication?", "choices": ["A single replication fork moving in only one direction", "A cleavage furrow stabilized by actin microfilaments", "A replication bubble with two replication forks proceeding in both directions", "An Okazaki fragment capped by a telomere repeat"], "answer": [2], "explanation": "Slides 17 and 18 state that helicases unwind DNA at origins to form a replication bubble with 2 replication forks proceeding in both directions."}, {"exam": 3, "lecture": "Lecture 1: Macromolecules", "type": "sata", "question": "Which biomolecules are accurately paired with their biological role or structural feature?", "choices": ["Chitin — structural support in fungal cell walls and arthropod exoskeletons", "Cholesterol — membrane component and starting compound for steroids like cortisol", "Starch — structural support reinforcing plant cell walls via beta-glycosidic linkages", "Phospholipids — form micelles in water with hydrophilic heads facing outward", "Amino acids — share an identical side chain while varying in their backbone", "Glucose — broken down by cellular respiration to produce ATP"], "answer": [0, 1, 3, 5], "explanation": "Chitin provides structural support, cholesterol forms membranes and steroids, phospholipids form micelles in water, and glucose yields ATP via respiration."}, {"exam": 3, "lecture": "Lecture 8: DNA Replication", "type": "tf", "question": "Single-stranded binding proteins break hydrogen bonds to unwind the DNA double helix, whereas helicase stabilizes the separated single strands.", "choices": ["True", "False"], "answer": [1], "explanation": "Slide 13 defines helicase as unwinding DNA by breaking hydrogen bonds and single-stranded binding proteins as stabilizing single-stranded DNA."}, {"exam": 3, "lecture": "Lecture 9: Cellular Respiration", "type": "tf", "question": "Anabolic metabolic pathways break down complex molecules into simpler ones and are exergonic, whereas catabolic pathways consume energy to synthesize complex molecules.", "choices": ["True", "False"], "answer": [1], "explanation": "False: catabolic reactions break down complex molecules and release energy (exergonic), whereas anabolic reactions build complex molecules and consume energy (endergonic)."}, {"exam": 3, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "How are the two strands of a DNA double helix structurally arranged?", "choices": ["Parallel strands with sugar-phosphate backbones inside and bases facing outward", "Anti-parallel strands with nitrogenous bases inside and sugar-phosphate backbones outside", "Anti-parallel strands joined by covalent phosphodiester bonds between bases", "Parallel strands held together by three hydrogen bonds between every base pair", "Single-stranded loops folded around histone proteins without base pairing"], "answer": [1], "explanation": "DNA consists of two anti-parallel strands wrapped into a double helix with nitrogenous bases inside held together by hydrogen bonds."}, {"exam": 3, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "Why is a hypotonic condition healthiest for plant cells, whereas only an isotonic condition is safe for animal cells?", "choices": ["Plant cells lack aquaporins and cannot absorb water in isotonic solutions.", "Animal cells use contractile vacuoles to become turgid in isotonic solutions.", "Plant cells undergo plasmolysis in hypotonic solutions, strengthening their walls.", "Plant cell walls resist bursting to become turgid, while animal cells lyse without a wall."], "answer": [3], "explanation": "In hypotonic solutions, plant cell walls prevent lysis and keep cells turgid, whereas animal cells lack cell walls and require isotonic conditions to survive."}, {"exam": 3, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "Which combination of features made garden pea plants well suited for uncovering basic laws of inheritance?", "choices": ["Long generation time, small offspring numbers, and continuous traits", "Controlled mating, short generation time, and easily observable distinct characters", "Inability to self-pollinate and identical phenotypes across generations", "Haploid somatic cells, asexual reproduction, and X-linked flower colour"], "answer": [1], "explanation": "Garden peas were effective experimental organisms because mating could be controlled, generation time was short, and characters like flower and pea traits were easily observable."}, {"exam": 3, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "Why do somatic cells of female mammals have only one active X chromosome, and how is this reflected in mammals?", "choices": ["Embryonic cells condense and inactivate one X, so tortoiseshell cats are always female.", "Males inactivate their Y chromosome in fur cells, creating tortoiseshell coats.", "Both X chromosomes fuse into a single active chromosome after fertilization.", "One X chromosome is deleted in meiosis, making tortoiseshell cats always male."], "answer": [0], "explanation": "Embryonic cells in female mammals inactivate one of the two X chromosomes into a condensed inactive structure, which explains why tortoiseshell cats are always female."}, {"exam": 3, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "What occurs inside the Golgi apparatus after transport vesicles arrive from the endoplasmic reticulum?", "choices": ["Free cytosolic proteins are degraded into amino acids at pH 4.5.", "DNA is packaged around histones before exiting through nuclear pores.", "Fatty acids are oxidized into fuel for mitochondrial cellular respiration.", "Proteins are modified by adding or removing carbohydrate groups, sorted, and packaged.", "Polypeptide chains are first translated from mRNA on bound ribosomes."], "answer": [3], "explanation": "The Golgi cisternae modify proteins (such as adding/removing carbohydrate groups to form glycoproteins), sort them, and package them into transport vesicles."}, {"exam": 3, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "Which statement accurately describes the structure and energy role of fats (triacylglycerols)?", "choices": ["Fats store twice as much energy per gram as polysaccharides and form via ester linkages.", "Fats consist of a 3-carbon phosphate head linked to three 16–20 carbon carbohydrates.", "Fats store half as much energy per gram as glycogen and dissolve easily in water.", "Fats are formed by hydrolysis of three glycerol molecules and one fatty acid.", "Fats contain four fused carbon rings that insulate organs in whales and seals."], "answer": [0], "explanation": "Fats join glycerol and three fatty acids via ester linkages, store twice as much energy per gram as polysaccharides, and insulate/protect organs."}, {"exam": 3, "lecture": "Lecture 7: Enzymes", "type": "sata", "question": "Which statements accurately characterize enzyme inhibitors?", "choices": ["Irreversible inhibitors are abundant in our bodies to regulate metabolism", "Reversible inhibitors attach by weak, non-covalent bonds", "Non-competitive inhibitors bind outside the active site and alter enzyme shape", "Competitive inhibitors resemble the normal substrate and block the active site"], "answer": [1, 2, 3], "explanation": "Slides 26-28 show reversible inhibitors use weak non-covalent bonds, competitive inhibitors mimic substrates at the active site, and non-competitive inhibitors bind elsewhere and alter shape."}, {"exam": 3, "lecture": "Lecture 14: DNA Technology", "type": "tf", "question": "Before recombinant bacterial production, insulin for treating diabetes was isolated from pig and cow pancreases.", "choices": ["True", "False"], "answer": [0], "explanation": "Insulin was originally isolated from pig and cow pancreases in 1921, whereas human insulin can now be produced using bacteria."}, {"exam": 3, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "Which pairing accurately defines a fundamental genetics term?", "choices": ["Genotype: the observable physical appearance of an organism", "Phenotype: the uppercase or lowercase letter assigned to an allele", "Locus: the specific location on a chromosome where a gene is found", "Trait: the chromosome location where a gene resides", "Character: the specific allele pair inherited by an individual"], "answer": [2], "explanation": "A locus is a gene's specific location on a chromosome, whereas a character is an inheritable feature, a trait is its variant, genotype is the genetic makeup, and phenotype is the observable trait."}, {"exam": 3, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "Why is Taq DNA polymerase essential for PCR, and what temperature is optimal for its extension step?", "choices": ["It cuts palindromic restriction sites at 72 °C before plasmid ligation.", "It operates best at 55 °C to prevent template DNA strands from separating.", "It is thermostable through 94-95 °C denaturation and extends DNA optimally at 72 °C.", "It anneals primers at 72 °C and denatures template DNA at 55 °C.", "It denatures at 72 °C and must be added again after every heating step."], "answer": [2], "explanation": "Taq is a thermostable DNA polymerase that survives 94-95 °C denaturation and synthesizes complementary DNA from primer 3' ends optimally at 72 °C."}, {"exam": 3, "lecture": "Lecture 14: DNA Technology", "type": "mc", "question": "Why are bacterial cells transformed with a recombinant plasmid carrying a human gene during molecular cloning?", "choices": ["To carry out 95 °C PCR denaturation inside living bacterial cells", "To trigger bacterial restriction enzymes to degrade the human gene", "To separate DNA fragments by size across an agarose pore meshwork", "To express the gene and isolate its protein product, such as human insulin"], "answer": [3], "explanation": "Transforming plasmids into bacterial cells enables expression of the cloned gene so protein products like human insulin or growth hormone can be isolated."}, {"exam": 3, "lecture": "Lecture 11: Translation", "type": "mc", "question": "Consider the mRNA sequence 5'-CCUGGCAUGGUUUGGUAG-3'. Starting at the start codon, what are the first three codons translated?", "choices": ["5'-CCU-3', 5'-GGC-3', 5'-AUG-3'", "5'-AUG-3', 5'-GUU-3', 5'-UGG-3'", "5'-CUG-3', 5'-GCA-3', 5'-UGG-3'", "5'-UAC-3', 5'-CAA-3', 5'-ACC-3'", "5'-AUG-3', 5'-UUU-3', 5'-GGU-3'"], "answer": [1], "explanation": "AUG establishes the reading frame, so nucleotides upstream are skipped and translation begins with 5'-AUG-3', followed by 5'-GUU-3' and 5'-UGG-3'."}, {"exam": 3, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "How do telomeres protect eukaryotic chromosomes from the end replication problem?", "choices": ["They code for DNA ligase to fill 5'-phosphate gaps in somatic cells", "They prevent helicase from unwinding the ends of linear chromosomes", "They allow DNA polymerase to synthesize DNA in the 3' to 5' direction at chromosome ends", "They permanently keep telomerase active in all somatic cells", "They are repeats of noncoding nucleotide sequences (such as TTAGGG) that shorten instead of genes"], "answer": [4], "explanation": "Slides 41-43 explain that telomeres are repeats of noncoding sequences (TTAGGG / AATCCC) that shorten as cells age, protecting genes from deletion."}, {"exam": 3, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which role is performed by the central vacuole in mature plant cells?", "choices": ["Breaking down stored fats in germinating seeds using oxidative enzymes", "Capturing light energy with chlorophyll stacked in grana", "Synthesizing secreted glycoproteins and transport vesicles", "Pumping excess water out of freshwater protozoa for osmoregulation", "Storing nutrients/waste, sequestering harmful compounds, and maintaining pressure"], "answer": [4], "explanation": "In mature plant cells, the central vacuole stores nutrients and waste, sequesters harmful compounds for protection, and maintains internal pressure."}, {"exam": 3, "lecture": "Lecture 10: Transcription", "type": "mc", "question": "During transcription initiation, roughly how many base pairs of DNA does RNA polymerase unwind at the promoter, and on which strand is the 5'-TATAAAA-3' sequence found?", "choices": ["100–200 bp; template strand", "50–200 bp; coding strand", "10–20 bp; template strand", "10–20 bp; coding strand"], "answer": [3], "explanation": "RNA polymerase unwinds 10–20 bp of DNA at the promoter, where the 5'-TATAAAA-3' TATA box is located on the coding strand (3'-ATATTTT-5' on template)."}, {"exam": 3, "lecture": "Lecture 5: Meiosis", "type": "mc", "question": "Which comparison correctly distinguishes mitosis from meiosis?", "choices": ["Mitosis produces 4 haploid cells; meiosis produces 2 diploid cells", "Mitosis occurs only in testes and ovaries; meiosis occurs in all somatic cells", "Mitosis involves 2 cell divisions for reproduction; meiosis involves 1 division for tissue repair", "Mitosis involves 1 cell division for growth and repair; meiosis involves 2 divisions to make gametes", "Mitosis pairs homologous chromosomes; meiosis never pairs homologous chromosomes"], "answer": [3], "explanation": "Slide 2 contrasts mitosis (1 cell division for growth, repair, development) with meiosis (2 cell divisions making gametes for reproduction)."}, {"exam": 3, "lecture": "Lecture 2: The Cell", "type": "mc", "question": "Which cellular process relies on intermediate filaments rather than microfilaments or microtubules?", "choices": ["Cytoplasmic streaming to circulate cell contents", "Fixing organelle locations and reinforcing nuclear lamina rigidity", "Chromosome movement during cell division", "Pseudopodia formation during phagocytosis"], "answer": [1], "explanation": "Intermediate filaments (made of keratin proteins) reinforce cell shape, fix organelle locations, and form the nuclear lamina for nuclear shape and rigidity."}, {"exam": 3, "lecture": "Lecture 2: The Cell", "type": "sata", "question": "Which cell-type and organelle pairings accurately reflect specialized cellular functions?", "choices": ["Liver cells — abundant smooth ER and peroxisomes for detoxifying poisons and drugs", "Muscle cells — abundant mitochondria for ATP production and smooth ER for Ca2+ storage", "Antibody-secreting B cells — abundant chloroplasts and central vacuoles for secretion", "Phagocytic white blood cells — lysosomes and actin microfilaments to engulf and destroy bacteria", "Germinating plant seeds — contractile vacuoles for breaking down stored fats"], "answer": [0, 1, 3], "explanation": "Liver cells rely on SER/peroxisomes for detox, muscle cells rely on mitochondria and SER for ATP/Ca2+, and phagocytic WBCs use actin and lysosomes."}, {"exam": 3, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "In the Gibbs free energy equation G = H - TS, what do H and S represent?", "choices": ["H is heat lost during work, and S is the spontaneity of the reaction.", "H is enthalpy (total energy in chemical bonds), and S is entropy (system disorder).", "H is hydrogen ion concentration, and S is substrate-level phosphorylation.", "H is entropy (disorder), and S is enthalpy (stored potential energy)."], "answer": [1], "explanation": "In G = H - TS, H stands for enthalpy (total energy in chemical bonds) and S stands for entropy (disorder in a system)."}, {"exam": 3, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "If DNA polymerase reads a parental template strand with the sequence 3'-CTAGGT-5', what complementary DNA strand does it synthesize?", "choices": ["5'-GAUCCA-3'", "5'-ACCTAG-3'", "5'-GATCCA-3'", "3'-GATCCA-5'"], "answer": [2], "explanation": "Slides 4 and 13 specify antiparallel base pairing (A-T, G-C) with DNA polymerase reading template 3'->5' and synthesizing DNA 5'->3', yielding 5'-GATCCA-3'."}, {"exam": 3, "lecture": "Lecture 12: Genetics Part I", "type": "tf", "question": "Females are protected from expressing X-linked recessive disorders more often than males because a second X chromosome can mask a single recessive allele.", "choices": ["True", "False"], "answer": [0], "explanation": "Females carry two X chromosomes and can be unaffected heterozygotes, whereas males have only one X chromosome and express any recessive allele on it."}, {"exam": 3, "lecture": "Lecture 11: Translation", "type": "mc", "question": "Which mutation in the coding region of a gene is least likely to disrupt the function of the resulting protein?", "choices": ["A single-nucleotide insertion near the start codon causing a frameshift", "A nonsense mutation converting an early codon into a stop codon", "A silent mutation that preserves the original amino acid sequence", "A missense mutation replacing a hydrophobic amino acid with a hydrophilic one"], "answer": [2], "explanation": "A silent mutation causes no change in the amino acid sequence, making it least likely to cause problems compared to missense, nonsense, or frameshift mutations."}, {"exam": 3, "lecture": "Lecture 4: Mitosis", "type": "mc", "question": "How do microtubules drive chromosome separation and cell shape changes during anaphase and late mitosis?", "choices": ["Microtubules pinch the plasma membrane inward at the cleavage furrow", "Centrosomes fuse at the metaphase plate to split centromeres", "Histones unwind chromatin so sister chromatids diffuse to opposite poles", "Spindle microtubules shorten to pull chromatids apart as non-kinetochore fibers elongate the cell", "Kinetochore microtubules lengthen while non-kinetochore fibers break down", "Actin microfilaments shorten to pull sister chromatids to poles"], "answer": [3], "explanation": "Slide 17 notes that spindle microtubules shorten to pull sister chromatids toward opposite poles while non-kinetochore microtubules elongate the cell."}, {"exam": 3, "lecture": "Lecture 9: Cellular Respiration", "type": "mc", "question": "Why is the movement of electrons down the electron transport chain spontaneous (exergonic)?", "choices": ["Electrons move from molecules of high electronegativity to molecules of low electronegativity.", "Electrons gain free energy at each complex as protons diffuse into the matrix.", "Protons are transported spontaneously into the intermembrane space to pull electrons forward.", "Electrons move from carriers of lower electronegativity toward more electronegative O2.", "ATP synthase pumps electrons downhill to lower the free energy of NADH."], "answer": [3], "explanation": "Electron flow down the ETC is spontaneous because electrons move from lower to higher electronegativity, releasing energy used to pump protons."}, {"exam": 3, "lecture": "Lecture 14: DNA Technology", "type": "sata", "question": "Which statements accurately describe the capabilities and uses of the polymerase chain reaction (PCR)?", "choices": ["It can isolate a specific DNA sequence for sequencing or comparison.", "It requires large starting amounts of purified protein instead of DNA.", "It is highly specific because primers target one sequence within an entire genome.", "It amplifies an entire genome randomly without using primers.", "It rapidly amplifies a specific DNA sequence exponentially within a few hours.", "It is very sensitive, requiring only a small starting amount of DNA."], "answer": [0, 2, 4, 5], "explanation": "PCR rapidly amplifies a targeted DNA sequence from a tiny DNA sample using specific primers, allowing detection, comparison, or sequencing."}, {"exam": 3, "lecture": "Lecture 3: Membrane & Transport", "type": "mc", "question": "What do the terms 'glycoprotein', 'glycolipid', and 'asymmetry' describe in biological membranes?", "choices": ["Equal distribution of identical lipids on both inner and outer membrane layers", "Passive flip-flop of integral proteins between the organelle lumen and cytosol", "Carbohydrate-tagged proteins/lipids and differences between inner and outer layers", "Breakdown of membrane phospholipids by acidic enzymes inside the lumen"], "answer": [2], "explanation": "Membranes contain glycoproteins and glycolipids (carbohydrates attached to proteins or lipids) and exhibit asymmetry ('sidedness') between inner and outer layers."}, {"exam": 3, "lecture": "Lecture 13: Genetics Part II", "type": "sata", "question": "Which characteristics are true of an autosomal recessive trait (such as albinism) in a pedigree?", "choices": ["The trait is never passed from father to son.", "Males and females are equally affected.", "The trait can skip generations.", "Affected children can be born to two unaffected carrier parents.", "Offspring of two affected parents are always affected.", "Affected offspring must have at least one affected parent."], "answer": [1, 2, 3, 4], "explanation": "Autosomal recessive traits affect both sexes equally, can skip generations, can arise from two unaffected carrier parents, and always affect children of two affected parents."}, {"exam": 3, "lecture": "Lecture 4: Mitosis", "type": "tf", "question": "A cell that starts G1 with 4 chromosomes has 8 chromosomes and 8 sister chromatids immediately after S phase.", "choices": ["True", "False"], "answer": [1], "explanation": "Slides 11, 12, and 20 show that after S phase the cell still has 4 chromosomes, each made of 2 sister chromatids (8 chromatids total)."}, {"exam": 3, "lecture": "Lecture 13: Genetics Part II", "type": "mc", "question": "How are nucleotide pairing errors corrected during and right after DNA replication?", "choices": ["UV light creates thymine dimers to mark mismatched bases for removal.", "Restriction endonucleases digest the new strand so replication starts over.", "RNA polymerase takes over synthesis whenever an incorrect base is added.", "DNA pol proofreads and removes mismatches; mismatch repair fixes missed errors.", "DNA ligase excises wrong nucleotides without requiring DNA polymerase."], "answer": [3], "explanation": "DNA polymerase proofreads each added nucleotide to remove incorrect matches and resume synthesis, while errors it misses are corrected by mismatch repair."}, {"exam": 3, "lecture": "Lecture 8: DNA Replication", "type": "mc", "question": "Which sequence gives the correct chronological order of enzyme actions at a replication fork?", "choices": ["Primase -> Helicase -> DNA pol extends -> Ligase -> Different DNA pol replaces primers", "Ligase -> Helicase -> Primase -> DNA pol extends -> Different DNA pol replaces primers", "Primase -> DNA pol extends -> Helicase -> Different DNA pol replaces primers -> Ligase", "Helicase -> Primase -> Different DNA pol replaces primers -> DNA pol extends -> Ligase", "Helicase -> DNA pol extends -> Primase -> Ligase -> Different DNA pol replaces primers", "Helicase -> Primase -> DNA pol extends -> Different DNA pol replaces primers -> Ligase"], "answer": [5], "explanation": "Slides 21-38 present Steps #1-#5 in order: helicase unwinds DNA, primase makes RNA primer, DNA pol extends DNA, a different DNA pol replaces primers, and DNA ligase repairs nicks."}, {"exam": 3, "lecture": "Lecture 1: Macromolecules", "type": "mc", "question": "In organic molecule line structures, how are unlabeled corners and missing carbon bonds interpreted?", "choices": ["Unlabeled corners are oxygen atoms, and missing bonds are with nitrogen.", "Unlabeled corners are carbon atoms assumed to have two total bonds.", "Unlabeled corners are carbons, and missing bonds out of four are with hydrogen.", "Unlabeled corners represent hydroxyl groups attached to a carbohydrate ring."], "answer": [2], "explanation": "Unlabeled corners represent carbon atoms, which are always assumed to form four bonds with any unshown bonds attached to hydrogen."}, {"exam": 3, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "Human skin pigmentation and height vary across a continuum of gradations within a population. Which inheritance pattern produces this distribution?", "choices": ["Incomplete dominance at a single two-allele locus", "Polygenic inheritance, where two or more genes act additively on one trait", "Pleiotropy, where a single gene produces multiple distinct traits", "Codominance, where both alleles at one locus are fully expressed", "X-linked recessive inheritance across sex chromosomes"], "answer": [1], "explanation": "Polygenic inheritance involves the additive effect of two or more genes on a single character, causing continuous phenotypic variation in a population."}, {"exam": 3, "lecture": "Lecture 4: Mitosis", "type": "mc", "question": "Interphase accounts for 90-95% of the cell cycle. Which sequence correctly matches its subphases to their primary activities?", "choices": ["G1: DNA synthesis; S: tubulin production; G2: organelle duplication", "G1: spindle assembly; S: chromosome condensation; G2: cytokinesis", "G1: chromosome replication; S: organelle duplication; G2: nuclear division", "G1: growth and organelle duplication; S: DNA synthesis; G2: growth and readiness check"], "answer": [3], "explanation": "Slides 6-7 specify that interphase takes 90-95% of the cycle and consists of G1 (growth, organelle duplication), S (DNA synthesis), and G2 (growth, readiness check)."}, {"exam": 3, "lecture": "Lecture 12: Genetics Part I", "type": "mc", "question": "True-breeding purple and white pea plants produce all purple F1 offspring, and F1 self-fertilization gives 3/4 purple and 1/4 white F2 offspring. What does the reappearance of white flowers in F2 show?", "choices": ["Organisms carry two gene copies; white needs two copies while purple needs one.", "Purple and white alleles exhibit incomplete dominance in F1.", "The white allele is destroyed in F1 and mutates back in F2.", "White flowers appear only when two loci interact via epistasis.", "Both alleles remain fused in gametes until the F2 generation."], "answer": [0], "explanation": "The return of white flowers in 1/4 of F2 plants indicates two copies of each gene exist, with two recessive alleles required for white and one dominant allele sufficient for purple."}];
+const LECTURES = ["Lecture 1: Macromolecules", "Lecture 2: The Cell", "Lecture 3: Membrane & Transport", "Lecture 4: Mitosis", "Lecture 5: Meiosis", "Lecture 7: Enzymes", "Lecture 8: DNA Replication", "Lecture 9: Cellular Respiration", "Lecture 10: Transcription", "Lecture 11: Translation", "Lecture 12: Genetics Part I", "Lecture 13: Genetics Part II", "Lecture 14: DNA Technology"];
+
+const STORAGE_KEY = "cell_bio_mock_exams_v1";
+
+let appState = loadStorage();
+let preferredMode = appState.preferredMode || "study"; // "study" | "exam"
+let activeSession = null; // { id, title, qIndices, answers: {qid: [idx]}, checked: {qid: bool}, flagged: {qid: bool}, currentPos, submitted, reviewFilter, timerSeconds, timerId }
+
+function loadStorage() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { sessions: {}, best: {}, theme: "dark", preferredMode: "study" };
+  } catch {
+    return { sessions: {}, best: {}, theme: "dark", preferredMode: "study" };
+  }
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch {}
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+  appState.theme = theme;
+  saveStorage();
+}
+
+applyTheme(appState.theme || "dark");
+document.getElementById("themeBtn").onclick = () => {
+  applyTheme(appState.theme === "dark" ? "light" : "dark");
+};
+
+function setMode(mode) {
+  preferredMode = mode;
+  appState.preferredMode = mode;
+  saveStorage();
+  document.getElementById("modeStudyBtn").classList.toggle("active", mode === "study");
+  document.getElementById("modeExamBtn").classList.toggle("active", mode === "exam");
+  document.getElementById("modeDesc").textContent = mode === "study"
+    ? "Instant feedback reveals answers & explanations after checking each question."
+    : "90-minute countdown timer; answers remain hidden until you submit the exam.";
+}
+setMode(preferredMode);
+document.getElementById("modeStudyBtn").onclick = () => setMode("study");
+document.getElementById("modeExamBtn").onclick = () => setMode("exam");
+
+function arraysEqual(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  const sa = [...a].sort((x, y) => x - y);
+  const sb = [...b].sort((x, y) => x - y);
+  return sa.every((v, i) => v === sb[i]);
+}
+
+function isCorrect(q, userAns) {
+  return arraysEqual(userAns || [], q.answer);
+}
+
+function showView(viewId) {
+  ["homeView", "quizView", "resultsView"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== viewId);
+  });
+  document.getElementById("backHomeBtn").classList.toggle("hidden", viewId === "homeView");
+  if (viewId === "homeView") {
+    stopTimer();
+    document.getElementById("headerTimer").classList.add("hidden");
+    renderHome();
+  }
+}
+
+document.getElementById("homeBtn").onclick = () => showView("homeView");
+document.getElementById("backHomeBtn").onclick = () => showView("homeView");
+document.getElementById("resHomeBtn").onclick = () => showView("homeView");
+
+function renderHome() {
+  const cards = document.getElementById("examCards");
+  cards.innerHTML = "";
+  [1, 2, 3].forEach(exNum => {
+    const qIndices = QUESTIONS.map((q, i) => q.exam === exNum ? i : -1).filter(i => i !== -1);
+    const mc = qIndices.filter(i => QUESTIONS[i].type === "mc").length;
+    const tf = qIndices.filter(i => QUESTIONS[i].type === "tf").length;
+    const sata = qIndices.filter(i => QUESTIONS[i].type === "sata").length;
+    const sid = `exam_${exNum}`;
+    const saved = appState.sessions[sid];
+    const answered = saved ? Object.keys(saved.answers || {}).filter(k => (saved.answers[k] || []).length > 0).length : 0;
+    const best = appState.best[sid];
+
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>Mock Exam ${exNum}</h2>
+        ${best ? `<span class="pill green">Best: ${best.score}/${best.total} (${best.pct}%)</span>` : `<span class="pill">Not scored</span>`}
+      </div>
+      <div class="meta-row">
+        <span class="pill accent">72 Questions</span>
+        <span class="pill">${mc} MC</span>
+        <span class="pill">${tf} T/F</span>
+        <span class="pill">${sata} SATA</span>
+      </div>
+      <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">
+        ${saved && saved.submitted ? "Completed — review answers or retake." : answered > 0 ? `In progress: ${answered} / 72 answered` : "Cumulative coverage across all 13 lectures."}
+      </p>
+      <div style="display:flex;gap:8px;margin-top:auto;">
+        <button class="primary" style="flex:1;" data-start-exam="${exNum}">${answered > 0 && !saved?.submitted ? "Resume Exam" : saved?.submitted ? "Review / View Score" : "Start Exam"}</button>
+        ${saved ? `<button data-reset-exam="${exNum}" title="Clear saved answers">Reset</button>` : ""}
+      </div>
+    `;
+    cards.appendChild(div);
+  });
+
+  cards.querySelectorAll("[data-start-exam]").forEach(btn => {
+    btn.onclick = () => startExam(Number(btn.dataset.startExam));
+  });
+  cards.querySelectorAll("[data-reset-exam]").forEach(btn => {
+    btn.onclick = () => {
+      const sid = `exam_${btn.dataset.resetExam}`;
+      delete appState.sessions[sid];
+      saveStorage();
+      renderHome();
+    };
+  });
+
+  const lecWrap = document.getElementById("lectureButtons");
+  lecWrap.innerHTML = "";
+  LECTURES.forEach(lec => {
+    const qIndices = QUESTIONS.map((q, i) => q.lecture === lec ? i : -1).filter(i => i !== -1);
+    const btn = document.createElement("button");
+    btn.className = "lec-btn";
+    btn.innerHTML = `<span style="font-size:0.86rem;">${lec}</span><span class="pill">${qIndices.length} Qs</span>`;
+    btn.onclick = () => startLecturePractice(lec, qIndices);
+    lecWrap.appendChild(btn);
+  });
+}
+
+function startExam(exNum) {
+  const sid = `exam_${exNum}`;
+  const qIndices = QUESTIONS.map((q, i) => q.exam === exNum ? i : -1).filter(i => i !== -1);
+  const existing = appState.sessions[sid];
+  if (existing && existing.qIndices && existing.qIndices.length === qIndices.length) {
+    activeSession = { ...existing, id: sid, timerId: null };
+    if (activeSession.submitted) {
+      showResults();
+      return;
+    }
+  } else {
+    activeSession = {
+      id: sid,
+      title: `Mock Exam ${exNum}`,
+      mode: preferredMode,
+      qIndices,
+      answers: {},
+      checked: {},
+      flagged: {},
+      currentPos: 0,
+      submitted: false,
+      timerSeconds: preferredMode === "exam" ? 90 * 60 : null,
+      timerId: null
+    };
+    persistSession();
+  }
+  launchQuiz();
+}
+
+function startLecturePractice(lec, qIndices) {
+  const sid = `lec_${lec}`;
+  activeSession = {
+    id: sid,
+    title: lec,
+    mode: "study",
+    qIndices,
+    answers: {},
+    checked: {},
+    flagged: {},
+    currentPos: 0,
+    submitted: false,
+    timerSeconds: null,
+    timerId: null
+  };
+  launchQuiz();
+}
+
+function persistSession() {
+  if (!activeSession || activeSession.id.startsWith("retake_")) return;
+  const { timerId, ...serializable } = activeSession;
+  appState.sessions[activeSession.id] = serializable;
+  saveStorage();
+}
+
+function stopTimer() {
+  if (activeSession && activeSession.timerId) {
+    clearInterval(activeSession.timerId);
+    activeSession.timerId = null;
+  }
+}
+
+function startTimerIfNeeded() {
+  stopTimer();
+  const el = document.getElementById("headerTimer");
+  if (activeSession.mode === "exam" && !activeSession.submitted && activeSession.timerSeconds != null) {
+    el.classList.remove("hidden");
+    const renderT = () => {
+      const m = Math.floor(activeSession.timerSeconds / 60);
+      const s = activeSession.timerSeconds % 60;
+      el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    };
+    renderT();
+    activeSession.timerId = setInterval(() => {
+      if (activeSession.timerSeconds > 0) {
+        activeSession.timerSeconds--;
+        renderT();
+        if (activeSession.timerSeconds % 10 === 0) persistSession();
+      } else {
+        stopTimer();
+        submitActiveSession();
+      }
+    }, 1000);
+  } else {
+    el.classList.add("hidden");
+  }
+}
+
+function launchQuiz(displayPositions = null) {
+  activeSession.displayPositions = displayPositions || activeSession.qIndices.map((_, i) => i);
+  if (activeSession.currentPos >= activeSession.displayPositions.length) {
+    activeSession.currentPos = 0;
+  }
+  showView("quizView");
+  startTimerIfNeeded();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const posList = activeSession.displayPositions;
+  const rawPos = posList[activeSession.currentPos];
+  const qIdx = activeSession.qIndices[rawPos];
+  const q = QUESTIONS[qIdx];
+  const userAns = activeSession.answers[qIdx] || [];
+  const isRevealed = activeSession.submitted || !!activeSession.checked[qIdx];
+
+  document.getElementById("sessionTitle").textContent = activeSession.title;
+  document.getElementById("qCounter").textContent = `Question ${activeSession.currentPos + 1} of ${posList.length}`;
+  document.getElementById("qLecture").textContent = q.lecture;
+  const typeLabel = q.type === "mc" ? "Multiple Choice" : q.type === "tf" ? "True / False" : "Select ALL That Apply";
+  document.getElementById("qTypeBadge").textContent = typeLabel;
+  document.getElementById("qText").textContent = q.question;
+  document.getElementById("qHint").classList.toggle("hidden", q.type !== "sata");
+
+  const flagBtn = document.getElementById("flagBtn");
+  const isFlagged = !!activeSession.flagged[qIdx];
+  flagBtn.textContent = isFlagged ? "Flagged ★" : "Flag";
+  flagBtn.style.borderColor = isFlagged ? "var(--amber)" : "";
+  flagBtn.style.color = isFlagged ? "var(--amber)" : "";
+  flagBtn.onclick = () => {
+    activeSession.flagged[qIdx] = !activeSession.flagged[qIdx];
+    persistSession();
+    renderQuestion();
+  };
+
+  const wrap = document.getElementById("choicesWrap");
+  wrap.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  q.choices.forEach((choiceText, cIdx) => {
+    const btn = document.createElement("button");
+    btn.className = "choice" + (q.type === "sata" ? " sata" : "");
+    const selected = userAns.includes(cIdx);
+    const shouldBeSelected = q.answer.includes(cIdx);
+
+    if (isRevealed) {
+      btn.classList.add("locked");
+      if (selected && shouldBeSelected) btn.classList.add("correct");
+      else if (selected && !shouldBeSelected) btn.classList.add("wrong");
+      else if (!selected && shouldBeSelected) btn.classList.add("missed");
+    } else if (selected) {
+      btn.classList.add("selected");
+    }
+
+    const mark = q.type === "sata" ? (selected ? "✓" : "") : letters[cIdx];
+    btn.innerHTML = `<span class="marker">${mark}</span><span>${choiceText}</span>`;
+
+    if (!isRevealed) {
+      btn.onclick = () => {
+        if (q.type === "sata") {
+          const cur = new Set(activeSession.answers[qIdx] || []);
+          if (cur.has(cIdx)) cur.delete(cIdx);
+          else cur.add(cIdx);
+          activeSession.answers[qIdx] = [...cur].sort((a, b) => a - b);
+        } else {
+          activeSession.answers[qIdx] = [cIdx];
+        }
+        persistSession();
+        renderQuestion();
+      };
+    }
+    wrap.appendChild(btn);
+  });
+
+  const expBox = document.getElementById("explanationBox");
+  if (isRevealed) {
+    const ok = isCorrect(q, userAns);
+    expBox.className = "explanation " + (ok ? "ok" : "bad");
+    const ansText = q.answer.map(i => q.type === "tf" ? q.choices[i] : `${letters[i]} (${q.choices[i]})`).join(", ");
+    expBox.innerHTML = `<strong>${ok ? "Correct!" : "Incorrect."}</strong> Answer: <strong>${ansText}</strong><br/>${q.explanation}`;
+  } else {
+    expBox.className = "explanation hidden";
+  }
+
+  const checkBtn = document.getElementById("checkBtn");
+  const showCheck = activeSession.mode === "study" && !isRevealed;
+  checkBtn.classList.toggle("hidden", !showCheck);
+  checkBtn.disabled = userAns.length === 0;
+  checkBtn.onclick = () => {
+    activeSession.checked[qIdx] = true;
+    persistSession();
+    renderQuestion();
+  };
+
+  document.getElementById("prevBtn").disabled = activeSession.currentPos === 0;
+  document.getElementById("nextBtn").disabled = activeSession.currentPos >= posList.length - 1;
+  document.getElementById("prevBtn").onclick = () => { activeSession.currentPos--; renderQuestion(); };
+  document.getElementById("nextBtn").onclick = () => { activeSession.currentPos++; renderQuestion(); };
+
+  const finishBtn = document.getElementById("finishBtn");
+  finishBtn.textContent = activeSession.submitted ? "Back to Score Summary" : "Submit & Score";
+  finishBtn.onclick = () => {
+    if (activeSession.submitted) showResults();
+    else submitActiveSession();
+  };
+
+  document.getElementById("resetSessionBtn").onclick = () => {
+    if (!confirm("Reset all answers for this session?")) return;
+    activeSession.answers = {};
+    activeSession.checked = {};
+    activeSession.flagged = {};
+    activeSession.submitted = false;
+    activeSession.currentPos = 0;
+    if (activeSession.mode === "exam") activeSession.timerSeconds = 90 * 60;
+    persistSession();
+    startTimerIfNeeded();
+    renderQuestion();
+  };
+
+  renderNavGrid();
+}
+
+function renderNavGrid() {
+  const posList = activeSession.displayPositions;
+  const answeredTotal = activeSession.qIndices.filter(qIdx => (activeSession.answers[qIdx] || []).length > 0).length;
+  document.getElementById("answeredCount").textContent = `${answeredTotal} / ${activeSession.qIndices.length}`;
+  document.getElementById("progressBar").style.width = `${Math.round((answeredTotal / activeSession.qIndices.length) * 100)}%`;
+
+  const grid = document.getElementById("navGrid");
+  grid.innerHTML = "";
+  posList.forEach((rawPos, dPos) => {
+    const qIdx = activeSession.qIndices[rawPos];
+    const q = QUESTIONS[qIdx];
+    const userAns = activeSession.answers[qIdx] || [];
+    const revealed = activeSession.submitted || !!activeSession.checked[qIdx];
+
+    const cell = document.createElement("button");
+    cell.className = "nav-cell";
+    cell.textContent = rawPos + 1;
+    if (dPos === activeSession.currentPos) cell.classList.add("current");
+    if (revealed) {
+      cell.classList.add(isCorrect(q, userAns) ? "ok" : "bad");
+    } else {
+      if (userAns.length > 0) cell.classList.add("answered");
+      if (activeSession.flagged[qIdx]) cell.classList.add("flagged");
+    }
+    cell.onclick = () => {
+      activeSession.currentPos = dPos;
+      renderQuestion();
+    };
+    grid.appendChild(cell);
+  });
+}
+
+function submitActiveSession() {
+  stopTimer();
+  activeSession.submitted = true;
+  const total = activeSession.qIndices.length;
+  const score = activeSession.qIndices.filter(qIdx => isCorrect(QUESTIONS[qIdx], activeSession.answers[qIdx])).length;
+  const pct = Math.round((score / total) * 100);
+  if (activeSession.id.startsWith("exam_")) {
+    const prev = appState.best[activeSession.id];
+    if (!prev || score > prev.score) {
+      appState.best[activeSession.id] = { score, total, pct };
+    }
+  }
+  persistSession();
+  showResults();
+}
+
+function showResults() {
+  showView("resultsView");
+  const qIndices = activeSession.qIndices;
+  const total = qIndices.length;
+  const correctIndices = qIndices.filter(qIdx => isCorrect(QUESTIONS[qIdx], activeSession.answers[qIdx]));
+  const missedPositions = qIndices.map((qIdx, pos) => isCorrect(QUESTIONS[qIdx], activeSession.answers[qIdx]) ? -1 : pos).filter(p => p !== -1);
+  const score = correctIndices.length;
+  const pct = Math.round((score / total) * 100);
+
+  document.getElementById("resTitle").textContent = `${activeSession.title} — Results`;
+  document.getElementById("resSummary").textContent = `You answered ${score} out of ${total} questions correctly.`;
+  document.getElementById("resScorePct").textContent = `${pct}%`;
+
+  const typeStats = ["mc", "tf", "sata"].map(t => {
+    const sub = qIndices.filter(i => QUESTIONS[i].type === t);
+    if (!sub.length) return "";
+    const ok = sub.filter(i => isCorrect(QUESTIONS[i], activeSession.answers[i])).length;
+    const label = t === "mc" ? "Multiple Choice" : t === "tf" ? "True / False" : "Select All";
+    return `<span class="pill">${label}: ${ok}/${sub.length}</span>`;
+  }).join("");
+  document.getElementById("typeBreakdown").innerHTML = typeStats;
+
+  const tbody = document.getElementById("lectureBreakdownBody");
+  tbody.innerHTML = "";
+  LECTURES.forEach(lec => {
+    const sub = qIndices.filter(i => QUESTIONS[i].lecture === lec);
+    if (!sub.length) return;
+    const ok = sub.filter(i => isCorrect(QUESTIONS[i], activeSession.answers[i])).length;
+    const lPct = Math.round((ok / sub.length) * 100);
+    const color = lPct >= 80 ? "var(--green)" : lPct >= 60 ? "var(--amber)" : "var(--red)";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${lec}</td>
+      <td><strong>${ok} / ${sub.length}</strong> (${lPct}%)</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:${lPct}%;background:${color};"></div></div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById("reviewAllBtn").onclick = () => {
+    activeSession.currentPos = 0;
+    launchQuiz(qIndices.map((_, i) => i));
+  };
+  const revMissed = document.getElementById("reviewMissedBtn");
+  revMissed.disabled = missedPositions.length === 0;
+  revMissed.onclick = () => {
+    activeSession.currentPos = 0;
+    launchQuiz(missedPositions);
+  };
+  const retakeMissed = document.getElementById("retakeMissedBtn");
+  retakeMissed.disabled = missedPositions.length === 0;
+  retakeMissed.onclick = () => {
+    const missedQIndices = missedPositions.map(p => qIndices[p]);
+    activeSession = {
+      id: `retake_${Date.now()}`,
+      title: `${activeSession.title} (Missed Drill)`,
+      mode: "study",
+      qIndices: missedQIndices,
+      answers: {},
+      checked: {},
+      flagged: {},
+      currentPos: 0,
+      submitted: false,
+      timerSeconds: null,
+      timerId: null
+    };
+    launchQuiz();
+  };
+}
+
+document.addEventListener("keydown", (e) => {
+  if (document.getElementById("quizView").classList.contains("hidden")) return;
+  if (e.key === "ArrowLeft" && activeSession.currentPos > 0) {
+    activeSession.currentPos--;
+    renderQuestion();
+  } else if (e.key === "ArrowRight" && activeSession.currentPos < activeSession.displayPositions.length - 1) {
+    activeSession.currentPos++;
+    renderQuestion();
+  }
+});
+
+renderHome();
+</script>
+</body>
+</html>
